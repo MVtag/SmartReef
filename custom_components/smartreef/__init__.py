@@ -1,5 +1,9 @@
 """SmartReef integration."""
+import logging
+from pathlib import Path
+
 import voluptuous as vol
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.const import Platform
 from homeassistant.core import SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
@@ -9,6 +13,7 @@ from .collection import summarize
 from .const import DOMAIN, CATEGORIES, STATUSES
 from .storage import ReefStorage
 
+_LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
 TARGET = {vol.Optional("aquarium_id"): cv.string}
 ADD_SCHEMA = vol.Schema({**TARGET,
@@ -25,6 +30,14 @@ ADD_SCHEMA = vol.Schema({**TARGET,
 
 async def async_setup(hass, config):
     hass.data.setdefault(DOMAIN, {})
+    # Serve only the packaged card, never local aquarium data.
+    try:
+        await hass.http.async_register_static_paths([
+            StaticPathConfig('/smartreef/frontend/smartreef-collection-card.js',
+                             str(Path(__file__).parent / 'frontend' / 'smartreef-collection-card.js'), False)
+        ])
+    except Exception:
+        _LOGGER.exception('Unable to register SmartReef card resource; integration remains available')
 
     def get_storage(call):
         stores = hass.data[DOMAIN]
