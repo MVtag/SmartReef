@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up SmartReef",
+        "description": "Demo mode seeds fictional livestock in this aquarium.",
+        "data": {
+          "name": "Aquarium name",
+          "manufacturer": "Manufacturer",
+          "model": "Model",
+          "display_liters": "Display tank (liters)",
+          "sump_liters": "Sump (liters)",
+          "reef_type": "Reef type",
+          "demo_mode": "Demo mode"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_total": {
+        "name": "Livestock"
+      },
+      "fish": {
+        "name": "Fish"
+      },
+      "coral": {
+        "name": "Corals"
+      },
+      "invertebrate": {
+        "name": "Invertebrates"
+      },
+      "spent_ore": {
+        "name": "Purchase costs"
+      }
+    }
+  },
+  "services": {
+    "add_livestock": {
+      "name": "Add livestock",
+      "description": "Record an individual or group purchase.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Aquarium ID"
+        },
+        "species": {
+          "name": "Scientific name"
+        },
+        "common_name": {
+          "name": "Common name"
+        },
+        "name": {
+          "name": "Individual name"
+        },
+        "category": {
+          "name": "Category"
+        },
+        "quantity": {
+          "name": "Quantity"
+        },
+        "purchase_date": {
+          "name": "Purchase date"
+        },
+        "price_dkk": {
+          "name": "Total price (DKK)"
+        },
+        "shop": {
+          "name": "Shop"
+        },
+        "notes": {
+          "name": "Notes"
+        }
+      }
+    },
+    "get_collection": {
+      "name": "Get collection",
+      "description": "Return records, history and totals.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Aquarium ID"
+        }
+      }
+    },
+    "set_status": {
+      "name": "Set status",
+      "description": "Change status for the entire record.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Aquarium ID"
+        },
+        "record_id": {
+          "name": "Record ID"
+        },
+        "status": {
+          "name": "Status"
+        }
+      }
+    }
+  }
+}

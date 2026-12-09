@@ -1,0 +1,79 @@
+"""SmartReef integration."""
+import voluptuous as vol
+from homeassistant.const import Platform
+from homeassistant.core import SupportsResponse
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.util import dt as dt_util
+from .collection import summarize
+from .const import DOMAIN, CATEGORIES, STATUSES
+from .storage import ReefStorage
+
+PLATFORMS = [Platform.SENSOR]
+TARGET = {vol.Optional("aquarium_id"): cv.string}
+ADD_SCHEMA = vol.Schema({**TARGET,
+    vol.Required("species"): vol.All(cv.string, vol.Length(min=1, max=150)),
+    vol.Optional("common_name", default=""): cv.string,
+    vol.Optional("name", default=""): cv.string,
+    vol.Required("category"): vol.In(CATEGORIES),
+    vol.Required("quantity", default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=10000)),
+    vol.Required("purchase_date"): cv.date,
+    vol.Optional("price_dkk"): vol.All(vol.Coerce(float), vol.Range(min=0, max=10000000)),
+    vol.Optional("shop", default=""): cv.string,
+    vol.Optional("notes", default=""): cv.string,
+})
+
+async def async_setup(hass, config):
+    hass.data.setdefault(DOMAIN, {})
+
+    def get_storage(call):
+        stores = hass.data[DOMAIN]
+        key = call.data.get("aquarium_id")
+        if key is None and len(stores) == 1:
+            return next(iter(stores.values()))
+        if key in stores:
+            return stores[key]
+        raise HomeAssistantError("Choose a loaded aquarium_id (config entry ID).")
+
+    async def add(call):
+        try:
+            result = await get_storage(call).async_add(dict(call.data), dt_util.utcnow().isoformat())
+        except (ValueError, ArithmeticError) as err:
+            raise HomeAssistantError(str(err)) from err
+        return {"record": result}
+
+    async def collection(call):
+        storage = get_storage(call)
+        snapshot = storage.snapshot()
+        return {"aquarium_id": storage.entry.entry_id, "demo_mode": storage.entry.data.get("demo_mode", False),
+                **snapshot, "summary": summarize(snapshot["records"])}
+
+    async def status(call):
+        try:
+            result = await get_storage(call).async_status(call.data["record_id"], call.data["status"], dt_util.utcnow().isoformat())
+        except ValueError as err:
+            raise HomeAssistantError(str(err)) from err
+        return {"record": result}
+
+    hass.services.async_register(DOMAIN, "add_livestock", add, schema=ADD_SCHEMA, supports_response=SupportsResponse.OPTIONAL)
+    hass.services.async_register(DOMAIN, "get_collection", collection, schema=vol.Schema(TARGET), supports_response=SupportsResponse.ONLY)
+    hass.services.async_register(DOMAIN, "set_status", status, schema=vol.Schema({**TARGET, vol.Required("record_id"): cv.string,
+                                  vol.Required("status"): vol.In(STATUSES)}), supports_response=SupportsResponse.OPTIONAL)
+    return True
+
+async def async_setup_entry(hass, entry):
+    storage = ReefStorage(hass, entry)
+    await storage.async_load()
+    hass.data[DOMAIN][entry.entry_id] = storage
+    try:
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    except Exception:
+        hass.data[DOMAIN].pop(entry.entry_id, None)
+        raise
+    return True
+
+async def async_unload_entry(hass, entry):
+    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        return False
+    hass.data[DOMAIN].pop(entry.entry_id, None)
+    return True

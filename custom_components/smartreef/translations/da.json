@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opsæt SmartReef",
+        "description": "Demotilstand opretter fiktive dyr i et separat akvarium.",
+        "data": {
+          "name": "Akvariets navn",
+          "manufacturer": "Producent",
+          "model": "Model",
+          "display_liters": "Visningsakvarium (liter)",
+          "sump_liters": "Sump (liter)",
+          "reef_type": "Akvarietype",
+          "demo_mode": "Demotilstand"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_total": {
+        "name": "Dyr i akvariet"
+      },
+      "fish": {
+        "name": "Fisk"
+      },
+      "coral": {
+        "name": "Koraller"
+      },
+      "invertebrate": {
+        "name": "Hvirvelløse"
+      },
+      "spent_ore": {
+        "name": "Købsudgifter"
+      }
+    }
+  },
+  "services": {
+    "add_livestock": {
+      "name": "Tilføj dyr",
+      "description": "Registrer et individ eller et gruppekøb.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Akvarie-ID"
+        },
+        "species": {
+          "name": "Latinsk artsnavn"
+        },
+        "common_name": {
+          "name": "Dansk navn"
+        },
+        "name": {
+          "name": "Individnavn"
+        },
+        "category": {
+          "name": "Kategori"
+        },
+        "quantity": {
+          "name": "Antal"
+        },
+        "purchase_date": {
+          "name": "Købsdato"
+        },
+        "price_dkk": {
+          "name": "Samlet pris (DKK)"
+        },
+        "shop": {
+          "name": "Forhandler"
+        },
+        "notes": {
+          "name": "Noter"
+        }
+      }
+    },
+    "get_collection": {
+      "name": "Hent samling",
+      "description": "Hent registreringer, historik og summer.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Akvarie-ID"
+        }
+      }
+    },
+    "set_status": {
+      "name": "Skift status",
+      "description": "Skift status for hele registreringen.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Akvarie-ID"
+        },
+        "record_id": {
+          "name": "Registrerings-ID"
+        },
+        "status": {
+          "name": "Status"
+        }
+      }
+    }
+  }
+}
