@@ -1,4 +1,4 @@
-# SmartReef v1.0.0 RC4 — release candidate
+# SmartReef v1.0.0 RC5 — release candidate
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -7,8 +7,8 @@ Local Home Assistant integration for aquarium management. No hardware required. 
 1. Back up Home Assistant.
 2. Open Settings → Marketplace (Indstillinger → Markedsplads), find the installed SmartReef repository or add from link: https://github.com/MVtag/SmartReef.
 3. Select the integration version/available main commit and install or update; restart Home Assistant. Keep your existing config entry.
-4. Existing installation: retain the seven existing JavaScript module resources; change the query on each to `?v=1.0.0rc4`. Do not add duplicates or mix individual resources with the unified module.
-5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc4` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
+4. Existing installation: retain the seven existing JavaScript module resources; change the query on each to `?v=1.0.0rc5`. Do not add duplicates or mix individual resources with the unified module.
+5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc5` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
 6. Reload the browser/app. Add the desired custom cards. For multiple aquariums use the same aquarium_id in the data cards.
 
 ## Install manually (test installation)
@@ -19,7 +19,7 @@ Local Home Assistant integration for aquarium management. No hardware required. 
 4. Name the aquarium, configure volumes and optionally enable Demo Mode. For real data create a separate entry without Demo Mode.
 5. Developer tools → Actions: run `smartreef.get_collection` to inspect data. Use the aquarium_id returned here when more than one aquarium is configured (also shown on summary sensor attributes).
 
-Home Assistant 2026.11 and newer use Settings → Marketplace (Danish: Indstillinger → Markedsplads). Keep the required `hacs.json` metadata filename. The RC1 Marketplace update and Overview readout have been verified by the project owner. RC2 still requires live UI testing.
+Home Assistant 2026.11 and newer use Settings → Marketplace (Danish: Indstillinger → Markedsplads). Keep the required `hacs.json` metadata filename. The project owner has verified Marketplace updates, Overview readout on desktop and iPhone, light/dark mode, demo reset, persistence of tested records across restart, maintenance completion, dose registration and export with a growth photo. RC5 requires a fresh export verification.
 
 ## My Reef Collection Card
 
@@ -267,3 +267,19 @@ The mobile Maintenance summary now forces three columns; shortcut editor example
 - Run Python unit tests, backend permission tests, failure/rollback tests and real HA integration tests before stable release.
 
 RC4 is not a stable release. Live backend, download and reset testing pending.
+
+
+## v1.0.0 RC5 — Final Fixes
+
+RC4 generated a fingerprint on the server but serialized the downloaded JSON in JavaScript. JSON.parse/JSON.stringify changes numeric representations (for example 20.0 to 20), so a valid export could fail checksum verification. RC5 requests the complete serialized file as a string and saves that string unchanged. The schema remains version 1 and the SHA-256 algorithm is unchanged; it covers the `data` object encoded with Python json.dumps(sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":")) in UTF-8. It does not authenticate metadata or prove origin. The legacy object response remains available for API compatibility; update Overview to use the exact-file response. Export again rather than editing old files. Existing aquarium data and demo-reset guards are unchanged. Keep full Home Assistant backups for recovery; no import UI yet.
+
+Update via Marketplace (Markedsplads), restart HA, edit only the existing Overview module query to `?v=1.0.0rc5` (or the unified loader query), and reload the dashboard. Do not mix the individual modules with the unified loader.
+
+Regression tests (standard library; Node.js needed for actual JS transport checks):
+`python -m unittest discover -s tests -p test_backup_format.py -v`
+
+Remaining before stable: verify a fresh downloaded RC5 export with a whole-number float and photo; validate backend permissions and rollback/recovery in a HA test environment. Physical equipment and notifications outside demo remain unverified. This version does not claim hardware control or automatic restoration.
+
+### Dansk — RC5
+
+Opdatér i Markedsplads, genstart Home Assistant, og ret den eksisterende Overview-ressource til `/smartreef/frontend/smartreef-overview-card.js?v=1.0.0rc5`. Hvis du bruger den samlede ressource, ændres kun `/smartreef/frontend/smartreef-all.js?v=1.0.0rc5`. Eksportér igen uden at nulstille demo. Kontrollér kontrolsummen på den nye fil. Eksporten indeholder private noter og fotos; del ikke en rigtig akvarieeksport offentligt. Brug en fuld Home Assistant-backup til gendannelse.
