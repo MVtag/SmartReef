@@ -1,6 +1,15 @@
-# SmartReef v0.9.0 — alpha
+# SmartReef v1.0.0 RC1 — release candidate
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
+
+## Install or update via Marketplace (Markedsplads)
+
+1. Back up Home Assistant.
+2. Open Settings → Marketplace (Indstillinger → Markedsplads), find the installed SmartReef repository or add from link: https://github.com/MVtag/SmartReef.
+3. Select the integration version/available main commit and install or update; restart Home Assistant. Keep your existing config entry.
+4. Existing installation: retain the six existing JavaScript module resources and add only `/smartreef/frontend/smartreef-overview-card.js?v=1.0.0rc1`.
+5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc1` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
+6. Reload the browser/app. Add the desired custom cards. For multiple aquariums use the same aquarium_id in the data cards.
 
 ## Install manually (test installation)
 
@@ -10,16 +19,16 @@ Local Home Assistant integration for aquarium management. No hardware required. 
 4. Name the aquarium, configure volumes and optionally enable Demo Mode. For real data create a separate entry without Demo Mode.
 5. Developer tools → Actions: run `smartreef.get_collection` to inspect data. Use the aquarium_id returned here when more than one aquarium is configured (also shown on summary sensor attributes).
 
-The repository follows the HACS custom integration structure. HACS/custom repository installation is not tested and depends on your Home Assistant version. The `hacs.json` minimum is a proposed API baseline, not verified compatibility. Manual install is the primary alpha test path.
+Home Assistant 2026.11 and newer use Settings → Marketplace (Danish: Indstillinger → Markedsplads). Keep the required `hacs.json` metadata filename. Marketplace installation needs a live verification.
 
 ## My Reef Collection Card
 
-One HACS Integration repository contains both backend and frontend. After updating SmartReef and restarting Home Assistant, add a dashboard resource once (Settings → Dashboards → Resources; enable Advanced Mode if necessary):
+One Marketplace integration repository contains both backend and frontend. After updating SmartReef and restarting Home Assistant, add a dashboard resource once (Settings → Dashboards → Resources; enable Advanced Mode if necessary):
 
 - URL: `/smartreef/frontend/smartreef-collection-card.js?v=0.4.0`
 - Type: JavaScript module
 
-For YAML resource mode, add that URL as a module in the Lovelace resources configuration instead. Do not add a second HACS Dashboard repository. Reload the browser and search for My Reef Collection in the card picker, or use:
+For YAML resource mode, add that URL as a module in the Lovelace resources configuration instead. Do not add a second dashboard repository. Reload the browser and search for My Reef Collection in the card picker, or use:
 
 ```yaml
 type: custom:smartreef-collection-card
@@ -69,11 +78,11 @@ Each purchase is a record with its own ID, date, optional total price and status
 
 ## Tests
 
-`python -m unittest discover -s tests -v` tests pure collection logic. A real HA installation test, HACS validation, permissions review and UI testing remain necessary before release.
+`python -m unittest discover -s tests -v` tests pure collection logic. A real HA installation test, Marketplace validation, permissions review and UI testing remain necessary before release.
 
-## Next
+## Release candidate validation
 
-Test the bundled collection card in Home Assistant, then add editing, photo history, water tests and maintenance. Integrate with existing equipment entities rather than duplicating critical device control.
+Validate all seven cards in a real Home Assistant installation, verify storage survives restart, and check demo isolation and permissions before calling this stable. Critical equipment remains autonomous.
 
 ## v0.3.0 Species Library
 
@@ -89,7 +98,7 @@ Six starter entries: Ocellaris clownfish, Royal gramma, Firefish, Cleaner shrimp
 
 - [Paracanthurus hepatus](https://commons.wikimedia.org/wiki/File:Paracanthurus_hepatus_-_Wilhelma_01.jpg) — H. Zell, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), Wikimedia Commons; resized by Wikimedia and may be cropped on display. [Care source](https://www.qualitymarine.com/quality-marine/fish/tangs/paracanthurus/blue-hippo-31506/).
 
-Photographs retain their original licenses; the SmartReef code is MIT. Updating the resource query to `?v=0.4.0` avoids stale browser caches. No new HACS repository required.
+Photographs retain their original licenses; the SmartReef code is MIT. Updating the resource query to `?v=0.4.0` avoids stale browser caches. No new repository required.
 
 ## v0.4.0 — Photo history & growth
 
@@ -183,3 +192,34 @@ entities:
 ```
 
 Nineteen mapping slots: temperature, salinity, pH, display level, sump level, ATO reservoir level, return flow, total power, energy meter reading; return pump, two circulation pumps, skimmer, filter, two lights, heater, cooler, ATO signal. Numeric sensor units are displayed as reported, not converted. Equipment accepts on/off state from sensor, binary_sensor, switch, light or fan domains; other states show unsupported. Missing, unknown and unavailable states never imply running. ATO reservoir illustration fills only from a valid percent reading; display and sump waterlines are fixed schematic artwork, not level readings. Return, circulation and top-up animation is based on on-signals, not confirmation of physical water movement. Respects reduced-motion preference. The diagram is generic, not a dimensioned or verified Armatus plumbing plan. All mappings are Lovelace config; no new backend store, hardware integration, service calls, alarms or equipment control. Live data depends on your installed HA integrations. Energy is the selected entity's meter reading, not automatic total energy per day. Demo is off by default. Existing stored data and cards unchanged. Live HA/mobile testing pending.
+
+
+## v1.0.0 RC1 — Overview
+
+```yaml
+type: custom:smartreef-overview-card
+title: SmartReef Overview
+```
+
+Optional `links` mapping keys: collection, water, logbook, maintenance, dosing, aquarium. Supply the actual local paths of your dashboard views, e.g. `/smartreef/water`, or configure them in the visual editor. The administrator-only Overview reads the existing Water Lab, Collection, Maintenance, Dosing and Logbook APIs; it resolves the aquarium via Water Lab before fetching the other sections. No new storage or hardware commands. Empty values remain unknown; individual section errors are shown. Demo entries remain separate. Live Aquarium stays a separate read-only card. Refreshes every minute while connected. The six existing frontend files remain unchanged to reduce upgrade risk. Overview has a new coral/wave brand motif; full styling convergence is pending.
+
+| Card | YAML type |
+| --- | --- |
+| collection | `custom:smartreef-collection-card` |
+| water | `custom:smartreef-water-card` |
+| logbook | `custom:smartreef-logbook-card` |
+| maintenance | `custom:smartreef-maintenance-card` |
+| dosing | `custom:smartreef-dosing-card` |
+| aquarium | `custom:smartreef-aquarium-card` |
+| overview | `custom:smartreef-overview-card` |
+
+### Acceptance checklist before stable 1.0.0
+
+- Marketplace update + restart; verify all existing resources and data survive.
+- Open each of the seven cards on desktop and phone; confirm Danish/English.
+- Add/edit livestock, upload a photo, add/edit water tests, add a log note, complete a maintenance task, record dosing inventory; restart and verify persistence.
+- Check zero vs missing, unknown device states, demo separation, multiple aquarium selection and admin restrictions.
+- Verify notifications, physical sensor mappings and reduced-motion behavior; no pump or dosing commands.
+- Run `python -m unittest discover -s tests -v` and `node --test tests/*.cjs`.
+
+This is a release candidate, not a stable release. Live Home Assistant and Marketplace tests are pending.
