@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 RC5 (not stable)
+- Preserve server-serialized JSON text through the browser download to prevent numeric representation checksum drift.
+- Preserve schema 1, checksum algorithm, reset guard and legacy API; add standalone regression tests including Node.js Blob transport.
+- Document verified RC4 demo tests and remaining live export/recovery tests. No changes to aquarium stores or hardware control.
+
 ## 1.0.0 RC4 (not stable)
 - Administrator JSON export of all six stores, including private growth photos.
 - Demo-only reset with export fingerprint check, private recovery copy and attempted rollback; no arbitrary import.
