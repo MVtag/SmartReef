@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 alpha
+- Standalone Logbook: automatic source timeline, category filters, manual care/notes, water change volume, edit/delete, pagination.
+- Separate private local store and admin-only API; no duplicate source records or image payloads.
+- Existing cards and data preserved. Live Home Assistant testing pending.
+
 ## 0.5.0 alpha
 - Standalone Water Lab card with ten manual parameters, dated multi-test sessions, latest per metric, selectable history charts and custom targets.
 - Edit/delete sessions; admin-only authenticated API and separate local storage.

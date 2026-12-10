@@ -1,4 +1,4 @@
-# SmartReef v0.5.0 — alpha
+# SmartReef v0.6.0 — alpha
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -111,3 +111,16 @@ title: SmartReef Water Lab
 Set `aquarium_id` if multiple entries are loaded (visual editor or YAML). Admin access required. Enter any subset of ten measurements in one dated test session. Leave unmeasured values blank; actual zero is stored as zero. Choose the correct unit: dKH, ppm for Ca/Mg/NO3/PO4/total NH3/NH4+/NO2, pH, ppt salinity (not specific gravity), Celsius. Do not mix ion concentrations and N/P reporting. Optional test-kit name and notes are stored. Select a metric tile to see the 7/30/90-day or all-time chart, based on actual measurement timestamps. Latest values are selected per metric. Edit or delete complete test sessions. Set personal min/max targets in the card; all are unset initially, not a universal reef recipe. Green means within your configured target, not safe water or a dosing instruction. Red Sea's [Marine Care kit](https://g1.redseafish.com/reef-care-program/tank-maturation/marine-care-multi-test-kit-maturation/) covers pH, KH, ammonia, nitrate, nitrite; [nutrient management](https://g1.redseafish.com/reef-care-program/algae-management-program/) covers nitrate and phosphate. Use the actual kit instructions and aquarium-specific target plan.
 
 Each aquarium has separate private storage, up to 2000 test sessions, including demo entries. Demo data is not seeded; add test readings yourself. Stored timestamps are UTC, shown in browser local time. No automatic testing, sensor entities, alerts or dosing. Existing collection and growth stores are untouched. Live HA testing pending.
+
+
+## v0.6.0 — Logbook
+
+Add a **third** JavaScript module resource, retaining the Collection and Water Lab resources:
+`/smartreef/frontend/smartreef-logbook-card.js?v=0.6.0`.
+
+```yaml
+type: custom:smartreef-logbook-card
+title: SmartReef Logbook
+```
+
+The administrator-only logbook projects existing purchases (one per record, including demo purchases), status changes, record edits, water tests and growth observations into a paginated timeline. It does not duplicate or migrate them. Dates without a recorded time are shown without a time; timestamped events are shown in browser local time. Source edits and deletions are reflected on refresh; historical purchase descriptions use the current saved record, not an immutable audit log. Actual image payloads are never returned by the timeline API. Manual entries support notes, observations, water changes (optional litres), maintenance, feeding and equipment. Edit/delete manual entries from the logbook; automatic entries belong to the source cards. Maximum 1000 manual entries per aquarium. Separate private local store, demo/real separation, bilingual UI and category filters. Refresh manually or every minute on the first page. No dosing control, reminders or automated maintenance scheduling yet. Live Home Assistant testing pending.

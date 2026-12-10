@@ -30,6 +30,11 @@ class GrowthStore:
             await self._load()
             return list_observations(self._observations, record_id)
 
+    async def async_list_all(self):
+        async with self._lock:
+            await self._load()
+            return [public_observation(o) for o in self._observations]
+
     async def async_add(self, record, payload):
         new = new_observation(record, payload, dt_util.utcnow().isoformat())
         async with self._lock:

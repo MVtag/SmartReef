@@ -14,6 +14,7 @@ from .const import DOMAIN, CATEGORIES, STATUSES
 from .storage import ReefStorage
 from .growth_ws import register_growth_commands
 from .water_ws import register_water_commands
+from .logbook_ws import register_logbook_commands
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
@@ -35,13 +36,16 @@ async def async_setup(hass, config):
     hass.data.setdefault(DOMAIN, {})
     register_growth_commands(hass)
     register_water_commands(hass)
+    register_logbook_commands(hass)
     # Serve only the packaged card, never local aquarium data.
     try:
         await hass.http.async_register_static_paths([
             StaticPathConfig('/smartreef/frontend/smartreef-collection-card.js',
                              str(Path(__file__).parent / 'frontend' / 'smartreef-collection-card.js'), False),
             StaticPathConfig('/smartreef/frontend/smartreef-water-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-water-card.js'), False)
+                             str(Path(__file__).parent / 'frontend' / 'smartreef-water-card.js'), False),
+            StaticPathConfig('/smartreef/frontend/smartreef-logbook-card.js',
+                             str(Path(__file__).parent / 'frontend' / 'smartreef-logbook-card.js'), False)
         ])
     except Exception:
         _LOGGER.exception('Unable to register SmartReef card resource; integration remains available')
