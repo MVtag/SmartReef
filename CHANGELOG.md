@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 RC3 (not stable)
+- Balanced 5/2-column water grids and responsive two-column Overview sections.
+- Larger reservoir graphics with explicit known-level percentages, maintenance countdowns and improved daily logbook grouping.
+- No backend or configuration changes. Desktop/mobile visual acceptance testing pending.
+
 ## 1.0.0 RC2 (not stable)
 - Consistent coral/wave logo, theme-aware accents and responsive styles across all seven cards.
 - Graphical dosing reservoirs, configured water target indicators, refined timeline, compact Overview with icon shortcuts.
