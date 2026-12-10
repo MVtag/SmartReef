@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 — release preparation
+- Final packaging of all seven cards; consistent administrator registration for Collection actions.
+- Current English README, Danish guide, existing logo as SVG and release notes; no data migration or equipment control.
+- RC5 real export checksum verified. Final live permission smoke test and GitHub release publication pending.
+
 ## 1.0.0 RC5 (not stable)
 - Preserve server-serialized JSON text through the browser download to prevent numeric representation checksum drift.
 - Preserve schema 1, checksum algorithm, reset guard and legacy API; add standalone regression tests including Node.js Blob transport.
