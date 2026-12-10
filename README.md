@@ -1,4 +1,4 @@
-# SmartReef v1.0.0 RC3 — release candidate
+# SmartReef v1.0.0 RC4 — release candidate
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -7,8 +7,8 @@ Local Home Assistant integration for aquarium management. No hardware required. 
 1. Back up Home Assistant.
 2. Open Settings → Marketplace (Indstillinger → Markedsplads), find the installed SmartReef repository or add from link: https://github.com/MVtag/SmartReef.
 3. Select the integration version/available main commit and install or update; restart Home Assistant. Keep your existing config entry.
-4. Existing installation: retain the seven existing JavaScript module resources; change the query on each to `?v=1.0.0rc3`. Do not add duplicates or mix individual resources with the unified module.
-5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc3` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
+4. Existing installation: retain the seven existing JavaScript module resources; change the query on each to `?v=1.0.0rc4`. Do not add duplicates or mix individual resources with the unified module.
+5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc4` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
 6. Reload the browser/app. Add the desired custom cards. For multiple aquariums use the same aquarium_id in the data cards.
 
 ## Install manually (test installation)
@@ -249,3 +249,21 @@ Overview and Water Lab use a balanced five-column water grid when the card is at
 Update through Home Assistant Marketplace, restart, and change existing resource query strings to `?v=1.0.0rc3`. For an installation using the single loader, update only that resource. Do not mix the loader and separate modules. No YAML or storage changes required. The Collection and Live Aquarium cards retain their RC2 code. No new equipment commands or backend changes.
 
 Five modified modules parsed and registered; mocked Overview, Dosing, Maintenance and Logbook rendering checked. Real desktop/mobile visual layout, light/dark theme rendering and persistence of write operations after restart remain to be tested. Still a release candidate.
+
+
+## v1.0.0 RC4 — data export and final testing
+
+Overview has a Data & backup section for administrators. Export downloads one JSON containing the six aquarium stores, including private growth JPEGs, with schema version and SHA-256 of data. Do not share exports publicly. External /local/ photos, Lovelace configuration and config-entry settings are not included. Export is a portable data snapshot, not an importable Home Assistant backup. Use Home Assistant's built-in full backup for actual restore. JSON import is deliberately not available yet.
+
+Demo reset: make a full HA backup first. Export the selected demo aquarium, verify the downloaded file, then choose Reset demo and type RESET DEMO. Backend independently checks demo_mode is true and the exported data fingerprint still matches. It writes a private recovery snapshot first and resets all six stores (Nemo/Marlin only, empty other stores). Rollback is attempted if a store write fails; this is not a crash-atomic multi-file transaction. Recovery snapshot is retained in .storage/smartreef.<entry_id>.demo_recovery, replaced on the next reset. No automated recovery/import UI. If a reset fails, do not repeat it blindly; preserve the HA backup and consult an administrator. Demo reset does not touch any real aquarium, hardware or dashboard settings.
+
+The mobile Maintenance summary now forces three columns; shortcut editor example paths match the project dashboard. No automatic Lovelace resource registration: use existing resources or the unified module to avoid duplicate registrations. Update through Marketplace (Markedsplads), restart and refresh the resource query to `?v=1.0.0rc4`. No new resource. Only Overview frontend changed.
+
+### RC4 acceptance checklist
+- Verify export download and inspect JSON locally (including photo records). Do not upload private exports to GitHub.
+- In demo only, verify reset guard, reset, restart and verify restored seed collection and empty remaining stores.
+- Add a water measurement and log note; configure dosing inventory and complete maintenance; restart and verify persistence in source cards and Overview.
+- Check dark/light mobile layout and actual dashboard shortcut paths.
+- Run Python unit tests, backend permission tests, failure/rollback tests and real HA integration tests before stable release.
+
+RC4 is not a stable release. Live backend, download and reset testing pending.
