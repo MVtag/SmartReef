@@ -1,7 +1,7 @@
 {
   "domain": "smartreef",
   "name": "SmartReef",
-  "version": "1.0.0rc4",
+  "version": "1.0.0rc5",
   "config_flow": true,
   "documentation": "https://github.com/MVtag/SmartReef",
   "issue_tracker": "https://github.com/MVtag/SmartReef/issues",
