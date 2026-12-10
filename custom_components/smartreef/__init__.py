@@ -19,6 +19,7 @@ from .water_ws import register_water_commands
 from .logbook_ws import register_logbook_commands
 from .maintenance_ws import register_maintenance_commands
 from .dosing_ws import register_dosing_commands
+from .backup_ws import register_backup_commands
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
@@ -43,6 +44,7 @@ async def async_setup(hass, config):
     register_logbook_commands(hass)
     register_maintenance_commands(hass)
     register_dosing_commands(hass)
+    register_backup_commands(hass)
     # Serve only the packaged card, never local aquarium data.
     modules = ("smartreef-collection-card.js", "smartreef-water-card.js", "smartreef-logbook-card.js", "smartreef-maintenance-card.js", "smartreef-dosing-card.js", "smartreef-aquarium-card.js", "smartreef-overview-card.js", "smartreef-all.js")
     for module in modules:
