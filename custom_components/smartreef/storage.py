@@ -3,7 +3,7 @@ import asyncio
 from copy import deepcopy
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.dispatcher import async_dispatcher_send
-from .collection import demo_records, new_record
+from .collection import demo_records, new_record, edit_record
 from .const import DOMAIN, SIGNAL
 
 class ReefStorage:
@@ -29,6 +29,20 @@ class ReefStorage:
             updated = deepcopy(self.data)
             updated["records"].append(record)
             updated["events"].append({"type": "purchase", "record_id": record["id"], "timestamp": timestamp})
+            await self.store.async_save(updated)
+            self.data = updated
+        async_dispatcher_send(self.hass, SIGNAL.format(self.entry.entry_id))
+        return deepcopy(record)
+
+    async def async_edit(self, record_id, payload, timestamp):
+        async with self.lock:
+            updated = deepcopy(self.data)
+            index = next((i for i, r in enumerate(updated["records"]) if r["id"] == record_id), None)
+            if index is None:
+                raise ValueError("Unknown record ID")
+            record = edit_record(updated["records"][index], payload)
+            updated["records"][index] = record
+            updated["events"].append({"type": "edit", "record_id": record_id, "timestamp": timestamp})
             await self.store.async_save(updated)
             self.data = updated
         async_dispatcher_send(self.hass, SIGNAL.format(self.entry.entry_id))

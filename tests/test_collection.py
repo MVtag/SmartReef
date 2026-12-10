@@ -29,4 +29,17 @@ class CollectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.new_record(dict(species='Test',category='fish',quantity=1,purchase_date='invalid'))
 
+    def test_edit_preserves_identity_and_status(self):
+        r = module.demo_records()[0]
+        r['status'] = 'quarantine'
+        changed = module.edit_record(r, dict(species=r['species'], category='fish', quantity=1, purchase_date='2026-03-15', photo_path='/local/reef/nemo.jpg'))
+        self.assertEqual(changed['id'], r['id'])
+        self.assertEqual(changed['status'], 'quarantine')
+        self.assertIsNone(changed['price_ore'])
+        self.assertEqual(changed['photo_path'], '/local/reef/nemo.jpg')
+    def test_photo_rejects_nonlocal_paths(self):
+        for path in ['https://example.com/a.jpg','/local/../a.jpg','/local/a.svg','/local/a.jpg?x=1']:
+            with self.assertRaises(ValueError):
+                module.valid_photo_path(path)
+
 if __name__ == '__main__': unittest.main()

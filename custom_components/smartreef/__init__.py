@@ -26,6 +26,7 @@ ADD_SCHEMA = vol.Schema({**TARGET,
     vol.Optional("price_dkk"): vol.All(vol.Coerce(float), vol.Range(min=0, max=10000000)),
     vol.Optional("shop", default=""): cv.string,
     vol.Optional("notes", default=""): cv.string,
+    vol.Optional("photo_path", default=""): vol.All(cv.string, vol.Length(max=300)),
 })
 
 async def async_setup(hass, config):
@@ -61,6 +62,13 @@ async def async_setup(hass, config):
         return {"aquarium_id": storage.entry.entry_id, "demo_mode": storage.entry.data.get("demo_mode", False),
                 **snapshot, "summary": summarize(snapshot["records"])}
 
+    async def edit(call):
+        try:
+            result = await get_storage(call).async_edit(call.data["record_id"], dict(call.data), dt_util.utcnow().isoformat())
+        except (ValueError, ArithmeticError) as err:
+            raise HomeAssistantError(str(err)) from err
+        return {"record": result}
+
     async def status(call):
         try:
             result = await get_storage(call).async_status(call.data["record_id"], call.data["status"], dt_util.utcnow().isoformat())
@@ -69,6 +77,7 @@ async def async_setup(hass, config):
         return {"record": result}
 
     hass.services.async_register(DOMAIN, "add_livestock", add, schema=ADD_SCHEMA, supports_response=SupportsResponse.OPTIONAL)
+    hass.services.async_register(DOMAIN, "edit_livestock", edit, schema=ADD_SCHEMA.extend({vol.Required("record_id"): cv.string}), supports_response=SupportsResponse.OPTIONAL)
     hass.services.async_register(DOMAIN, "get_collection", collection, schema=vol.Schema(TARGET), supports_response=SupportsResponse.ONLY)
     hass.services.async_register(DOMAIN, "set_status", status, schema=vol.Schema({**TARGET, vol.Required("record_id"): cv.string,
                                   vol.Required("status"): vol.In(STATUSES)}), supports_response=SupportsResponse.OPTIONAL)

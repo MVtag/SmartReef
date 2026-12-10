@@ -69,6 +69,9 @@
         },
         "notes": {
           "name": "Notes"
+        },
+        "photo_path": {
+          "name": "Local photo path"
         }
       }
     },
@@ -93,6 +96,48 @@
         },
         "status": {
           "name": "Status"
+        }
+      }
+    },
+    "edit_livestock": {
+      "name": "Edit livestock",
+      "description": "Replace purchase details while preserving ID and status.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Aquarium ID"
+        },
+        "species": {
+          "name": "Scientific name"
+        },
+        "common_name": {
+          "name": "Common name"
+        },
+        "name": {
+          "name": "Individual name"
+        },
+        "category": {
+          "name": "Category"
+        },
+        "quantity": {
+          "name": "Quantity"
+        },
+        "purchase_date": {
+          "name": "Purchase date"
+        },
+        "price_dkk": {
+          "name": "Total price (DKK)"
+        },
+        "shop": {
+          "name": "Shop"
+        },
+        "notes": {
+          "name": "Notes"
+        },
+        "photo_path": {
+          "name": "Local photo path"
+        },
+        "record_id": {
+          "name": "Record ID"
         }
       }
     }

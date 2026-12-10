@@ -29,6 +29,8 @@ add_livestock:
     notes:
       selector:
         text: {multiline: true}
+    photo_path:
+      selector: {text: {}}
 get_collection:
   fields:
     aquarium_id:
@@ -45,3 +47,39 @@ set_status:
       selector:
         select:
           options: [active, quarantine, sold, deceased]
+edit_livestock:
+  fields:
+    aquarium_id:
+      selector: {text: {}}
+    species:
+      required: true
+      selector: {text: {}}
+    common_name:
+      selector: {text: {}}
+    name:
+      selector: {text: {}}
+    category:
+      required: true
+      selector:
+        select:
+          options: [fish, coral, invertebrate, other]
+    quantity:
+      default: 1
+      selector:
+        number: {min: 1, max: 10000, mode: box}
+    purchase_date:
+      required: true
+      selector: {date: {}}
+    price_dkk:
+      selector:
+        number: {min: 0, max: 10000000, step: 0.01, mode: box, unit_of_measurement: DKK}
+    shop:
+      selector: {text: {}}
+    notes:
+      selector:
+        text: {multiline: true}
+    photo_path:
+      selector: {text: {}}
+    record_id:
+      required: true
+      selector: {text: {}}

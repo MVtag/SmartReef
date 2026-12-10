@@ -2,6 +2,17 @@
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 from uuid import uuid4
+import re
+
+
+def valid_photo_path(value):
+    if not value:
+        return ""
+    if not re.fullmatch(r"/local/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)", value, re.IGNORECASE):
+        raise ValueError("Photo must be a /local/ image path (jpg, jpeg, png or webp)")
+    if any(part in (".", "..") for part in value.split("/")):
+        raise ValueError("Invalid photo path")
+    return value
 
 
 def new_record(data):
@@ -20,7 +31,14 @@ def new_record(data):
             "common_name": data.get("common_name", ""), "name": data.get("name", ""),
             "category": data["category"], "quantity": quantity, "purchase_date": purchase_date,
             "price_ore": cents, "shop": data.get("shop", ""), "notes": data.get("notes", ""),
-            "status": "active"}
+            "status": "active", "photo_path": valid_photo_path(data.get("photo_path", ""))}
+
+
+def edit_record(original, data):
+    replacement = new_record(data)
+    replacement["id"] = original["id"]
+    replacement["status"] = original["status"]
+    return {**original, **replacement}
 
 
 def summarize(records):

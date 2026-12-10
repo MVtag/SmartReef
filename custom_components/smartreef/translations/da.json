@@ -69,6 +69,9 @@
         },
         "notes": {
           "name": "Noter"
+        },
+        "photo_path": {
+          "name": "Lokal billedsti"
         }
       }
     },
@@ -93,6 +96,48 @@
         },
         "status": {
           "name": "Status"
+        }
+      }
+    },
+    "edit_livestock": {
+      "name": "Rediger dyr",
+      "description": "Opdater købsregistreringen. ID og status bevares.",
+      "fields": {
+        "aquarium_id": {
+          "name": "Akvarie-ID"
+        },
+        "species": {
+          "name": "Latinsk artsnavn"
+        },
+        "common_name": {
+          "name": "Dansk navn"
+        },
+        "name": {
+          "name": "Individnavn"
+        },
+        "category": {
+          "name": "Kategori"
+        },
+        "quantity": {
+          "name": "Antal"
+        },
+        "purchase_date": {
+          "name": "Købsdato"
+        },
+        "price_dkk": {
+          "name": "Samlet pris (DKK)"
+        },
+        "shop": {
+          "name": "Forhandler"
+        },
+        "notes": {
+          "name": "Noter"
+        },
+        "photo_path": {
+          "name": "Lokal billedsti"
+        },
+        "record_id": {
+          "name": "Registrerings-ID"
         }
       }
     }

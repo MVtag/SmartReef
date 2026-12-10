@@ -1,6 +1,6 @@
-# SmartReef v0.2.0 — alpha
+# SmartReef v0.3.0 — alpha
 
-Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 bundles the first Collection Card; its live UI still needs testing. No equipment control, photo upload, water tests or species library yet.
+Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. No equipment control, direct photo upload or water tests yet.
 
 ## Install manually (test installation)
 
@@ -16,7 +16,7 @@ The repository follows the HACS custom integration structure. HACS/custom reposi
 
 One HACS Integration repository contains both backend and frontend. After updating SmartReef and restarting Home Assistant, add a dashboard resource once (Settings → Dashboards → Resources; enable Advanced Mode if necessary):
 
-- URL: `/smartreef/frontend/smartreef-collection-card.js?v=0.2.0`
+- URL: `/smartreef/frontend/smartreef-collection-card.js?v=0.3.0`
 - Type: JavaScript module
 
 For YAML resource mode, add that URL as a module in the Lovelace resources configuration instead. Do not add a second HACS Dashboard repository. Reload the browser and search for My Reef Collection in the card picker, or use:
@@ -26,7 +26,7 @@ type: custom:smartreef-collection-card
 title: My Reef Collection
 ```
 
-With multiple aquariums, set `aquarium_id` to the appropriate config entry ID (available on SmartReef sensor attributes or in the visual card editor). The card reads the existing service API, groups animals by species and displays separate purchases. It refreshes every 30 seconds when not editing, and after successful additions. The form registers one individual or group purchase, in DKK. Unknown prices are excluded from totals. Photos, editing and status-changing UI are planned. The frontend is served locally, not from a CDN. Demo entries remain separate from real entries; this update does not change the stored schema.
+With multiple aquariums, set `aquarium_id` to the appropriate config entry ID (available on SmartReef sensor attributes or in the visual card editor). The card reads the existing service API, groups animals by species and displays separate purchases. It refreshes every 30 seconds when not editing, and after successful additions. The form registers one individual or group purchase, in DKK. Unknown prices are excluded from totals. Photos, editing and status changes are now included; direct photo upload and history are planned. The frontend is served locally, not from a CDN. Demo entries remain separate from real entries; this update does not change the stored schema.
 
 ## Example: two separate purchases
 
@@ -74,3 +74,17 @@ Each purchase is a record with its own ID, date, optional total price and status
 ## Next
 
 Test the bundled collection card in Home Assistant, then add editing, photo history, water tests and maintenance. Integrate with existing equipment entities rather than duplicating critical device control.
+
+## v0.3.0 Species Library
+
+Five starter entries: Ocellaris clownfish, Royal gramma, Firefish, Cleaner shrimp and Torch coral. Search in Danish, English or Latin; choose an entry to prefill the purchase form, or enter any species manually. Expand a species group to see the photo and care summary. Individual purchase dates and IDs remain separate. Use Edit to replace details, or the status selector to change an entire record/group. Old records without photos remain compatible. Optional personal photo: place a jpg/jpeg/png/webp file in `/config/www/reef/` and enter `/local/reef/filename.jpg`. **Do not place sensitive pictures there: HA serves `/local/` files without authentication.** Direct upload and photo history are not implemented. Stock photos are not photos of your own animals. Stock photos are loaded by the browser from Wikimedia (no referrer; Wikimedia can see the client's IP); set `external_images: false` to disable these requests. Set `layout: compact` or `layout: large`. Care profiles are general guidance, not compatibility guarantees. Verify requirements before stocking.
+
+### Photo attribution
+
+- [Amphiprion ocellaris](https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris01.JPG) — H. Zell, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), Wikimedia Commons; resized by Wikimedia and may be cropped on display. [Care source](https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-clown-fish/).
+- [Gramma loreto](https://commons.wikimedia.org/wiki/File:Gramma_loreto_01.jpg) — H. Zell, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), Wikimedia Commons; resized by Wikimedia and may be cropped on display. [Care source](https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-basslets-dottybacks/).
+- [Nemateleotris magnifica](https://commons.wikimedia.org/wiki/File:Nemateleotris_magnifica.jpg) — Jenny (JennyHuang), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), Wikimedia Commons; resized by Wikimedia and may be cropped on display. [Care source](https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-look-after-jawfish-dartfish/).
+- [Lysmata amboinensis](https://commons.wikimedia.org/wiki/File:Lysmata_amboinensis_Shrimp.jpg) — Lonnie Huffman, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), Wikimedia Commons; resized by Wikimedia and may be cropped on display. [Care source](https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-invertebrates/how-to-look-after-marine-crustaceans/).
+- [Euphyllia glabrescens](https://commons.wikimedia.org/wiki/File:Euphyllia_glabrescens_(Hard_coral)_with_polyps_extended.jpg) — Nick Hobgood, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), Wikimedia Commons; resized by Wikimedia and may be cropped on display. [Care source](https://ornamentalfish.org/what-we-do/advice-information/care-sheets/corals/how-to-look-after-large-polyp-stony-corals/).
+
+Photographs retain their original licenses; the SmartReef code is MIT. Updating the resource query to `?v=0.3.0` avoids stale browser caches. No new HACS repository required.
