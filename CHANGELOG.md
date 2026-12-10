@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 alpha
+- Recurring maintenance tasks, templates, calendar due dates, completion history and optional HA reminders.
+- Atomic completion and rescheduling with stale revision protection; automatic Logbook projection.
+- Archive/restore, private per-aquarium storage; demo notifications suppressed. Live testing pending.
+
 ## 0.6.0 alpha
 - Standalone Logbook: automatic source timeline, category filters, manual care/notes, water change volume, edit/delete, pagination.
 - Separate private local store and admin-only API; no duplicate source records or image payloads.

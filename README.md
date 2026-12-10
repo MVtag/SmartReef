@@ -1,4 +1,4 @@
-# SmartReef v0.6.0 — alpha
+# SmartReef v0.7.0 — alpha
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -124,3 +124,18 @@ title: SmartReef Logbook
 ```
 
 The administrator-only logbook projects existing purchases (one per record, including demo purchases), status changes, record edits, water tests and growth observations into a paginated timeline. It does not duplicate or migrate them. Dates without a recorded time are shown without a time; timestamped events are shown in browser local time. Source edits and deletions are reflected on refresh; historical purchase descriptions use the current saved record, not an immutable audit log. Actual image payloads are never returned by the timeline API. Manual entries support notes, observations, water changes (optional litres), maintenance, feeding and equipment. Edit/delete manual entries from the logbook; automatic entries belong to the source cards. Maximum 1000 manual entries per aquarium. Separate private local store, demo/real separation, bilingual UI and category filters. Refresh manually or every minute on the first page. No dosing control, reminders or automated maintenance scheduling yet. Live Home Assistant testing pending.
+
+
+## v0.7.0 — Maintenance
+
+Keep all three existing resources and add a fourth JavaScript module:
+`/smartreef/frontend/smartreef-maintenance-card.js?v=0.7.0`.
+
+```yaml
+type: custom:smartreef-maintenance-card
+title: SmartReef Maintenance
+```
+
+Administrator access required. Create tasks from editable templates (water change, skimmer cup, filter media, pumps, ATO, sensor calibration, water tests, custom). No tasks are seeded automatically. Set interval in calendar days and first due date; example intervals are placeholders, not equipment-specific recommendations. The card displays due/overdue/upcoming counts, days remaining, progress and recent completions. Completion stores the actual date, optional note and water change litres, and calculates the next due date from that date. A revision token rejects stale or duplicate requests. Archive/restore tasks without deleting completion history. Maximum 100 tasks including archived and 5000 completions per aquarium. Logbook automatically projects completion records from the same atomic store; no duplicate manual log entries. Completion history is not editable/deletable in this alpha.
+
+Optional per-task reminders create one persistent Home Assistant notification per aquarium when tasks are due, checked on startup, hourly, and on task changes. Notifications are suppressed for demo aquariums; they are not mobile push notifications. Dismissing a reminder does not complete a task. No equipment control, automatic water changes, dosing or sensor-triggered tasks. Dates use Home Assistant's local calendar. Existing card resources and stored data remain unchanged. Live HA testing pending.

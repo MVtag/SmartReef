@@ -1,7 +1,7 @@
 {
   "domain": "smartreef",
   "name": "SmartReef",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "config_flow": true,
   "documentation": "https://github.com/MVtag/SmartReef",
   "issue_tracker": "https://github.com/MVtag/SmartReef/issues",
@@ -13,6 +13,7 @@
   "requirements": [],
   "dependencies": [
     "http",
-    "websocket_api"
+    "websocket_api",
+    "persistent_notification"
   ]
 }
