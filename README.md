@@ -1,4 +1,4 @@
-# SmartReef v1.0.0 RC2 — release candidate
+# SmartReef v1.0.0 RC3 — release candidate
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -7,8 +7,8 @@ Local Home Assistant integration for aquarium management. No hardware required. 
 1. Back up Home Assistant.
 2. Open Settings → Marketplace (Indstillinger → Markedsplads), find the installed SmartReef repository or add from link: https://github.com/MVtag/SmartReef.
 3. Select the integration version/available main commit and install or update; restart Home Assistant. Keep your existing config entry.
-4. Existing installation: retain the seven existing JavaScript module resources; change the query on each to `?v=1.0.0rc2`. Do not add duplicates or mix individual resources with the unified module.
-5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc2` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
+4. Existing installation: retain the seven existing JavaScript module resources; change the query on each to `?v=1.0.0rc3`. Do not add duplicates or mix individual resources with the unified module.
+5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc3` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
 6. Reload the browser/app. Add the desired custom cards. For multiple aquariums use the same aquarium_id in the data cards.
 
 ## Install manually (test installation)
@@ -240,3 +240,12 @@ links:
 Replace the example paths with actual dashboard view paths. Existing card types, configuration, APIs and stores are unchanged. No new resource is required. After updating in Marketplace and restarting, edit the existing module resource URLs to end in `?v=1.0.0rc2`; if using the unified loader, update only its URL. Reload the browser/app. Do not mix loader and individual resources.
 
 Validation: all seven JavaScript modules parsed and registered; mocked Overview, Dosing and Aquarium rendering tested with zero, unknown inventory, demo, target status, local shortcuts and return flow. Real browser/mobile rendering, dark/light visual review, write operations and persistence after restart remain pending. RC2 is not a stable release.
+
+
+## v1.0.0 RC3 — Responsive Dashboard
+
+Overview and Water Lab use a balanced five-column water grid when the card is at least 700 px wide and two columns below that threshold. Overview places Maintenance and Dosing side by side at a card width of at least 960 px; narrower cards stack. Dosing Station uses two channels per row from 750 px. Configured, known manual reservoir levels include a rounded percentage (including 0%); unknown levels remain unknown. Maintenance includes status icons and due-day countdowns. Logbook groups entries by date with category accents and bounded timeline connectors. These are container-width breakpoints, not device detection; the dashboard must allocate sufficient width.
+
+Update through Home Assistant Marketplace, restart, and change existing resource query strings to `?v=1.0.0rc3`. For an installation using the single loader, update only that resource. Do not mix the loader and separate modules. No YAML or storage changes required. The Collection and Live Aquarium cards retain their RC2 code. No new equipment commands or backend changes.
+
+Five modified modules parsed and registered; mocked Overview, Dosing, Maintenance and Logbook rendering checked. Real desktop/mobile visual layout, light/dark theme rendering and persistence of write operations after restart remain to be tested. Still a release candidate.
