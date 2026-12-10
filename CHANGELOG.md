@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 RC4 (not stable)
+- Administrator JSON export of all six stores, including private growth photos.
+- Demo-only reset with export fingerprint check, private recovery copy and attempted rollback; no arbitrary import.
+- Fix Overview mobile maintenance grid; update Marketplace instructions.
+- Live backend and restart tests pending.
+
 ## 1.0.0 RC3 (not stable)
 - Balanced 5/2-column water grids and responsive two-column Overview sections.
 - Larger reservoir graphics with explicit known-level percentages, maintenance countdowns and improved daily logbook grouping.
