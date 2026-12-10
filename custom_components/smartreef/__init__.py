@@ -18,6 +18,7 @@ from .growth_ws import register_growth_commands
 from .water_ws import register_water_commands
 from .logbook_ws import register_logbook_commands
 from .maintenance_ws import register_maintenance_commands
+from .dosing_ws import register_dosing_commands
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
@@ -41,6 +42,7 @@ async def async_setup(hass, config):
     register_water_commands(hass)
     register_logbook_commands(hass)
     register_maintenance_commands(hass)
+    register_dosing_commands(hass)
     # Serve only the packaged card, never local aquarium data.
     try:
         await hass.http.async_register_static_paths([
@@ -51,7 +53,9 @@ async def async_setup(hass, config):
             StaticPathConfig('/smartreef/frontend/smartreef-logbook-card.js',
                              str(Path(__file__).parent / 'frontend' / 'smartreef-logbook-card.js'), False),
             StaticPathConfig('/smartreef/frontend/smartreef-maintenance-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-maintenance-card.js'), False)
+                             str(Path(__file__).parent / 'frontend' / 'smartreef-maintenance-card.js'), False),
+            StaticPathConfig('/smartreef/frontend/smartreef-dosing-card.js',
+                             str(Path(__file__).parent / 'frontend' / 'smartreef-dosing-card.js'), False)
         ])
     except Exception:
         _LOGGER.exception('Unable to register SmartReef card resource; integration remains available')
@@ -110,6 +114,8 @@ async def async_setup_entry(hass, entry):
         raise
     entry.async_on_unload(async_track_time_interval(hass, storage.maintenance.async_refresh_reminder, timedelta(hours=1)))
     await storage.maintenance.async_refresh_reminder()
+    entry.async_on_unload(async_track_time_interval(hass, storage.dosing.async_refresh_reminder, timedelta(hours=1)))
+    await storage.dosing.async_refresh_reminder()
     return True
 
 async def async_unload_entry(hass, entry):

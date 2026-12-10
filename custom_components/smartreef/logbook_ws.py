@@ -69,7 +69,8 @@ async def ws_list(hass, connection, msg):
         growth = await reef.growth.async_list_all()
         manual = await reef.logbook.async_list()
         completions = await reef.maintenance.async_completions()
-        result = page(timeline(collection["records"], collection["events"], water["sessions"], growth, manual, completions),
+        dosing = await reef.dosing.async_events()
+        result = page(timeline(collection["records"], collection["events"], water["sessions"], growth, manual, completions, dosing),
                       msg["group"], msg["offset"], msg["limit"])
         result.update(aquarium_id=reef.entry.entry_id, aquarium_name=reef.entry.title,
                       demo_mode=reef.entry.data.get("demo_mode", False))

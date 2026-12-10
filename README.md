@@ -1,4 +1,4 @@
-# SmartReef v0.7.0 — alpha
+# SmartReef v0.8.0 — alpha
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -139,3 +139,16 @@ title: SmartReef Maintenance
 Administrator access required. Create tasks from editable templates (water change, skimmer cup, filter media, pumps, ATO, sensor calibration, water tests, custom). No tasks are seeded automatically. Set interval in calendar days and first due date; example intervals are placeholders, not equipment-specific recommendations. The card displays due/overdue/upcoming counts, days remaining, progress and recent completions. Completion stores the actual date, optional note and water change litres, and calculates the next due date from that date. A revision token rejects stale or duplicate requests. Archive/restore tasks without deleting completion history. Maximum 100 tasks including archived and 5000 completions per aquarium. Logbook automatically projects completion records from the same atomic store; no duplicate manual log entries. Completion history is not editable/deletable in this alpha.
 
 Optional per-task reminders create one persistent Home Assistant notification per aquarium when tasks are due, checked on startup, hourly, and on task changes. Notifications are suppressed for demo aquariums; they are not mobile push notifications. Dismissing a reminder does not complete a task. No equipment control, automatic water changes, dosing or sensor-triggered tasks. Dates use Home Assistant's local calendar. Existing card resources and stored data remain unchanged. Live HA testing pending.
+
+
+## v0.8.0 — Dosing Station
+
+Keep the four existing dashboard resources and add a fifth JavaScript module:
+`/smartreef/frontend/smartreef-dosing-card.js?v=0.8.0`.
+
+```yaml
+type: custom:smartreef-dosing-card
+title: SmartReef Dosing Station
+```
+
+Four configurable channels suitable for a four-head doser such as ReefDose 4. No automatic hardware discovery or connection; no device commands, pump control, dosing recommendations or automatic corrections. The planned daily amount is informational only. Start by configuring a product and reservoir capacity, then record the actual current reservoir volume. Log completed doses and refills manually; inventory changes only when you record an event. Level corrections are explicit events. Remaining days = recorded remaining ml / manually entered planned ml/day; no automatic countdown or deduction. Verify the real level. Optional HA sensor entity IDs (sensor domain only) display read-only values separately when units are ml or ml/day (ml/d, ml/dag also accepted). They never affect manual inventory, estimates or reminders. Link a Water Lab metric to display its latest reading without calculating a dose. Optional persistent HA notifications use manual inventory and planned dose, suppressed in demo mode. No mobile push. Events are atomic with channel updates, revisions reject stale writes. All events are projected into Logbook under Care; latest 100 shown in the dosing card. Up to 10000 events per aquarium. History cannot be edited or deleted in this alpha. Local private storage; admin access required. No fabricated demo readings. Live HA and actual ReefDose testing pending.

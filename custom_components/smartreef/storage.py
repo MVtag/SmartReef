@@ -9,6 +9,7 @@ from .growth_ws import GrowthStore
 from .water_ws import WaterStore
 from .logbook_ws import LogbookStore
 from .maintenance_ws import MaintenanceStore
+from .dosing_ws import DosingStore
 
 class ReefStorage:
     def __init__(self, hass, entry):
@@ -20,6 +21,7 @@ class ReefStorage:
         self.water = WaterStore(hass, entry)
         self.logbook = LogbookStore(hass, entry)
         self.maintenance = MaintenanceStore(hass, entry)
+        self.dosing = DosingStore(hass, entry)
         self.data = {"records": [], "events": []}
 
     async def async_load(self):

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 alpha
+- Four-channel Dosing Station with manual inventory, dose/refill/level events, planned daily amounts and estimated remaining days.
+- Optional read-only sensor display and latest Water Lab readings; HA low-inventory reminders, Logbook projection.
+- No hardware commands or automatic dosing. Live testing pending.
+
 ## 0.7.0 alpha
 - Recurring maintenance tasks, templates, calendar due dates, completion history and optional HA reminders.
 - Atomic completion and rescheduling with stale revision protection; automatic Logbook projection.

@@ -30,7 +30,7 @@ def manual_entry(payload, timestamp, existing=None):
             "updated_at": timestamp}
 
 
-def timeline(records, events, sessions, observations, manual, completions=()):
+def timeline(records, events, sessions, observations, manual, completions=(), dosing=()):
     """Project current source records without duplicating purchases or exposing images."""
     out = []
     by_id = {r["id"]: r for r in records}
@@ -64,6 +64,14 @@ def timeline(records, events, sessions, observations, manual, completions=()):
                     "kind": "water_change" if c["kind"] == "water_change" else "maintenance",
                     "when": c["completed_date"], "date_only": True, "title": c["title"],
                     "note": c.get("note", ""), "litres": c.get("litres")})
+    for d in dosing:
+        labels = {"dose": "Dose / Dosering", "refill": "Refill / Genopfyldning", "adjust": "Level / Niveau"}
+        label = labels.get(d["kind"], d["kind"])
+        detail = f'{d["amount_ml"]:g} ml | Remaining / Rest: {d["remaining_ml"]:g} ml'
+        note = d.get("note", "")
+        out.append({"id": "dosing:" + d["id"], "group": "care", "kind": "equipment",
+                    "when": d["occurred_at"], "title": f'{label} · {d["label"]}',
+                    "note": detail + ("\n" + note if note else "")})
     return sorted(out, key=lambda e: (e["when"], e["id"]), reverse=True)
 
 
