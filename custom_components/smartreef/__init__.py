@@ -10,6 +10,7 @@ from homeassistant.const import Platform
 from homeassistant.core import SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.util import dt as dt_util
 from .collection import summarize
 from .const import DOMAIN, CATEGORIES, STATUSES
@@ -92,10 +93,10 @@ async def async_setup(hass, config):
             raise HomeAssistantError(str(err)) from err
         return {"record": result}
 
-    hass.services.async_register(DOMAIN, "add_livestock", add, schema=ADD_SCHEMA, supports_response=SupportsResponse.OPTIONAL)
-    hass.services.async_register(DOMAIN, "edit_livestock", edit, schema=ADD_SCHEMA.extend({vol.Required("record_id"): cv.string}), supports_response=SupportsResponse.OPTIONAL)
-    hass.services.async_register(DOMAIN, "get_collection", collection, schema=vol.Schema(TARGET), supports_response=SupportsResponse.ONLY)
-    hass.services.async_register(DOMAIN, "set_status", status, schema=vol.Schema({**TARGET, vol.Required("record_id"): cv.string,
+    async_register_admin_service(hass, DOMAIN, "add_livestock", add, schema=ADD_SCHEMA, supports_response=SupportsResponse.OPTIONAL)
+    async_register_admin_service(hass, DOMAIN, "edit_livestock", edit, schema=ADD_SCHEMA.extend({vol.Required("record_id"): cv.string}), supports_response=SupportsResponse.OPTIONAL)
+    async_register_admin_service(hass, DOMAIN, "get_collection", collection, schema=vol.Schema(TARGET), supports_response=SupportsResponse.ONLY)
+    async_register_admin_service(hass, DOMAIN, "set_status", status, schema=vol.Schema({**TARGET, vol.Required("record_id"): cv.string,
                                   vol.Required("status"): vol.In(STATUSES)}), supports_response=SupportsResponse.OPTIONAL)
     return True
 
