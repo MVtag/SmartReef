@@ -2,8 +2,6 @@
 from contextlib import AsyncExitStack
 from copy import deepcopy
 from datetime import datetime, timezone
-import hashlib
-import json
 import logging
 
 import voluptuous as vol
@@ -11,6 +9,7 @@ from homeassistant.components import websocket_api
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
+from .backup_format import fingerprint, export_response
 from .const import SIGNAL
 from .collection import demo_records
 from .dosing import new_channels
@@ -19,11 +18,6 @@ from .water_ws import get_reef, TARGET
 _LOGGER = logging.getLogger(__name__)
 FORMAT = "smartreef-export"
 VERSION = 1
-
-
-def fingerprint(data):
-    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False,
-                                     allow_nan=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 def require_demo(entry):
@@ -68,12 +62,15 @@ def make_export(reef, data):
             "data": data, "sha256": fingerprint(data)}
 
 
-async def export_reef(reef):
+async def export_reef(reef, file_json=False):
     async with AsyncExitStack() as stack:
         specs = await lock_sections(stack, reef)
         data = snapshot(specs)
     # Large photo payloads: hash/JSON encoding away from the event loop.
-    return await reef.hass.async_add_executor_job(make_export, reef, data)
+    def encode():
+        return export_response(make_export(reef, data), file_json)
+
+    return await reef.hass.async_add_executor_job(encode)
 
 
 async def reset_demo(reef, expected):
@@ -114,12 +111,13 @@ async def reset_demo(reef, expected):
 
 
 @websocket_api.require_admin
-@websocket_api.websocket_command({vol.Required("type"): "smartreef/backup/export", **TARGET})
+@websocket_api.websocket_command({vol.Required("type"): "smartreef/backup/export", **TARGET,
+                                  vol.Optional("file_json", default=False): bool})
 @websocket_api.async_response
 async def ws_export(hass, connection, msg):
     try:
         reef = get_reef(hass, msg)
-        result = await export_reef(reef)
+        result = await export_reef(reef, msg.get("file_json", False))
     except Exception as err:
         _LOGGER.exception("SmartReef export failed")
         connection.send_error(msg["id"], "export_failed", str(err))
