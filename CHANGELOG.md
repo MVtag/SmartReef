@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 alpha
+- Read-only Live Aquarium & Sump card with generic schematic, signal-based animations and 19 configurable Home Assistant mappings.
+- Explicit isolated demo mode, unknown/unavailable states, numeric units, reduced-motion support and visual editor.
+- No equipment commands or backend data changes. Existing cards unchanged. Live testing pending.
+
 ## 0.8.0 alpha
 - Four-channel Dosing Station with manual inventory, dose/refill/level events, planned daily amounts and estimated remaining days.
 - Optional read-only sensor display and latest Water Lab readings; HA low-inventory reminders, Logbook projection.

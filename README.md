@@ -1,4 +1,4 @@
-# SmartReef v0.8.0 — alpha
+# SmartReef v0.9.0 — alpha
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -152,3 +152,34 @@ title: SmartReef Dosing Station
 ```
 
 Four configurable channels suitable for a four-head doser such as ReefDose 4. No automatic hardware discovery or connection; no device commands, pump control, dosing recommendations or automatic corrections. The planned daily amount is informational only. Start by configuring a product and reservoir capacity, then record the actual current reservoir volume. Log completed doses and refills manually; inventory changes only when you record an event. Level corrections are explicit events. Remaining days = recorded remaining ml / manually entered planned ml/day; no automatic countdown or deduction. Verify the real level. Optional HA sensor entity IDs (sensor domain only) display read-only values separately when units are ml or ml/day (ml/d, ml/dag also accepted). They never affect manual inventory, estimates or reminders. Link a Water Lab metric to display its latest reading without calculating a dose. Optional persistent HA notifications use manual inventory and planned dose, suppressed in demo mode. No mobile push. Events are atomic with channel updates, revisions reject stale writes. All events are projected into Logbook under Care; latest 100 shown in the dosing card. Up to 10000 events per aquarium. History cannot be edited or deleted in this alpha. Local private storage; admin access required. No fabricated demo readings. Live HA and actual ReefDose testing pending.
+
+
+## v0.9.0 — Live Aquarium & Sump
+
+Keep the five existing dashboard resources and add a sixth JavaScript module:
+`/smartreef/frontend/smartreef-aquarium-card.js?v=0.9.0`.
+
+```yaml
+type: custom:smartreef-aquarium-card
+title: SmartReef Live Aquarium
+model: Aqua Medic Armatus 250 White
+demo_mode: true
+animate: true
+```
+
+The optional card-level demo mode explicitly displays simulated values and ignores mapped entities; it is separate from the integration's own demo setting. Turn off demo mode in the visual editor to use live readings. Map existing Home Assistant entities individually under `entities` (or use the visual editor). Example (replace these fictional IDs with your own):
+
+```yaml
+type: custom:smartreef-aquarium-card
+title: SmartReef Live Aquarium
+model: Aqua Medic Armatus 250 White
+demo_mode: false
+entities:
+  temperature: sensor.my_reef_temperature
+  salinity: sensor.my_reef_salinity
+  return_pump: switch.my_reef_return_pump
+  circulation_1: switch.my_reef_circulation
+  power: sensor.my_reef_total_power
+```
+
+Nineteen mapping slots: temperature, salinity, pH, display level, sump level, ATO reservoir level, return flow, total power, energy meter reading; return pump, two circulation pumps, skimmer, filter, two lights, heater, cooler, ATO signal. Numeric sensor units are displayed as reported, not converted. Equipment accepts on/off state from sensor, binary_sensor, switch, light or fan domains; other states show unsupported. Missing, unknown and unavailable states never imply running. ATO reservoir illustration fills only from a valid percent reading; display and sump waterlines are fixed schematic artwork, not level readings. Return, circulation and top-up animation is based on on-signals, not confirmation of physical water movement. Respects reduced-motion preference. The diagram is generic, not a dimensioned or verified Armatus plumbing plan. All mappings are Lovelace config; no new backend store, hardware integration, service calls, alarms or equipment control. Live data depends on your installed HA integrations. Energy is the selected entity's meter reading, not automatic total energy per day. Demo is off by default. Existing stored data and cards unchanged. Live HA/mobile testing pending.

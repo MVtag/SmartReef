@@ -55,7 +55,9 @@ async def async_setup(hass, config):
             StaticPathConfig('/smartreef/frontend/smartreef-maintenance-card.js',
                              str(Path(__file__).parent / 'frontend' / 'smartreef-maintenance-card.js'), False),
             StaticPathConfig('/smartreef/frontend/smartreef-dosing-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-dosing-card.js'), False)
+                             str(Path(__file__).parent / 'frontend' / 'smartreef-dosing-card.js'), False),
+            StaticPathConfig('/smartreef/frontend/smartreef-aquarium-card.js',
+                             str(Path(__file__).parent / 'frontend' / 'smartreef-aquarium-card.js'), False)
         ])
     except Exception:
         _LOGGER.exception('Unable to register SmartReef card resource; integration remains available')
