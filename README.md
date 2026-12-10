@@ -1,4 +1,4 @@
-# SmartReef v1.0.0 RC1 — release candidate
+# SmartReef v1.0.0 RC2 — release candidate
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
@@ -7,8 +7,8 @@ Local Home Assistant integration for aquarium management. No hardware required. 
 1. Back up Home Assistant.
 2. Open Settings → Marketplace (Indstillinger → Markedsplads), find the installed SmartReef repository or add from link: https://github.com/MVtag/SmartReef.
 3. Select the integration version/available main commit and install or update; restart Home Assistant. Keep your existing config entry.
-4. Existing installation: retain the six existing JavaScript module resources and add only `/smartreef/frontend/smartreef-overview-card.js?v=1.0.0rc1`.
-5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc1` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
+4. Existing installation: retain the seven existing JavaScript module resources; change the query on each to `?v=1.0.0rc2`. Do not add duplicates or mix individual resources with the unified module.
+5. Fresh installation: add only `/smartreef/frontend/smartreef-all.js?v=1.0.0rc2` as a JavaScript module in Settings → Dashboards → Resources. This imports all seven cards. Do not mix the unified module with separate modules. Resource addition is manual; the integration does not modify Lovelace resource storage.
 6. Reload the browser/app. Add the desired custom cards. For multiple aquariums use the same aquarium_id in the data cards.
 
 ## Install manually (test installation)
@@ -19,7 +19,7 @@ Local Home Assistant integration for aquarium management. No hardware required. 
 4. Name the aquarium, configure volumes and optionally enable Demo Mode. For real data create a separate entry without Demo Mode.
 5. Developer tools → Actions: run `smartreef.get_collection` to inspect data. Use the aquarium_id returned here when more than one aquarium is configured (also shown on summary sensor attributes).
 
-Home Assistant 2026.11 and newer use Settings → Marketplace (Danish: Indstillinger → Markedsplads). Keep the required `hacs.json` metadata filename. Marketplace installation needs a live verification.
+Home Assistant 2026.11 and newer use Settings → Marketplace (Danish: Indstillinger → Markedsplads). Keep the required `hacs.json` metadata filename. The RC1 Marketplace update and Overview readout have been verified by the project owner. RC2 still requires live UI testing.
 
 ## My Reef Collection Card
 
@@ -223,3 +223,20 @@ Optional `links` mapping keys: collection, water, logbook, maintenance, dosing, 
 - Run `python -m unittest discover -s tests -v` and `node --test tests/*.cjs`.
 
 This is a release candidate, not a stable release. Live Home Assistant and Marketplace tests are pending.
+
+
+## v1.0.0 RC2 — Design & Polish
+
+All seven cards use the existing coral/wave SmartReef logo and a consistent theme-aware accent, typography and responsive container styles. The Water Lab and Overview highlight configured target status; no target or no measurement stays neutral. Dosing Station and Overview display illustrative reservoirs using **manually recorded** levels. Unknown inventory is shown with a crossed placeholder, not a fabricated percentage. Logbook uses a more distinct timeline. Overview shortcuts are displayed near the top with icons when configured. Local dashboard paths must match your actual views. Example:
+
+```yaml
+type: custom:smartreef-overview-card
+title: SmartReef Overview
+links:
+  water: /dashboard-smartreef/water
+  collection: /dashboard-smartreef/collection
+```
+
+Replace the example paths with actual dashboard view paths. Existing card types, configuration, APIs and stores are unchanged. No new resource is required. After updating in Marketplace and restarting, edit the existing module resource URLs to end in `?v=1.0.0rc2`; if using the unified loader, update only its URL. Reload the browser/app. Do not mix loader and individual resources.
+
+Validation: all seven JavaScript modules parsed and registered; mocked Overview, Dosing and Aquarium rendering tested with zero, unknown inventory, demo, target status, local shortcuts and return flow. Real browser/mobile rendering, dark/light visual review, write operations and persistence after restart remain pending. RC2 is not a stable release.
