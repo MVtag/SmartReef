@@ -12,6 +12,7 @@ from homeassistant.util import dt as dt_util
 from .collection import summarize
 from .const import DOMAIN, CATEGORIES, STATUSES
 from .storage import ReefStorage
+from .growth_ws import register_growth_commands
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
@@ -31,6 +32,7 @@ ADD_SCHEMA = vol.Schema({**TARGET,
 
 async def async_setup(hass, config):
     hass.data.setdefault(DOMAIN, {})
+    register_growth_commands(hass)
     # Serve only the packaged card, never local aquarium data.
     try:
         await hass.http.async_register_static_paths([

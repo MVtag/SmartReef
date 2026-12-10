@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 alpha
+- Individual photo and growth history, direct mobile image selection, dated measurements and coral head counts.
+- First/latest photo comparison and individual photo viewing/deletion.
+- Bounded private local storage; administrator-only authenticated WebSocket API.
+- Existing collection and profile photos unchanged. Live HA and mobile testing pending.
+
 ## 0.3.2 alpha
 - Display Paletkirurg / Regal blue tang without the Dory nickname. Dory and Dorry remain search aliases.
 - Existing saved records and tank-size warning unchanged.

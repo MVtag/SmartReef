@@ -1,4 +1,4 @@
-/* SmartReef Collection Card v0.3.2 alpha. No external dependencies. */
+/* SmartReef Collection Card v0.4.0 alpha. No external dependencies. */
 (() => {
   const TAG = 'smartreef-collection-card';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -196,6 +196,34 @@
   const safePhoto = v=>typeof v==='string' && /^\/local\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)$/i.test(v) && !v.split('/').some(s=>s==='.'||s==='..');
   Object.assign(labels.da,{library:'Artsbibliotek',search:'Søg på dansk, engelsk eller latin',custom:'Indtast selv en art',care:'Pasning',photo:'Artsfoto (ikke dit eget dyr)',source:'Pasningskilde',edit:'Rediger',status:'Status',statusConfirm:'Skift status for hele registreringen?',photoPath:'Eget billede – /local/… (valgfrit)',photoHelp:'Læg et foto i /config/www/ først. Filer i denne mappe er ikke private.',layout:'Layout',compact:'Kompakt',large:'Store billeder',remote:'Vis eksterne artsfotos (Wikimedia)',back:'Tilbage',noMatch:'Ingen arter fundet. Du kan indtaste en art selv.',careNote:'Vejledende. Kontrollér artens konkrete behov før køb.',ownPhoto:'Eget billede'});
   Object.assign(labels.en,{library:'Species library',search:'Search in Danish, English or Latin',custom:'Enter a species manually',care:'Care',photo:'Species photo (not your animal)',source:'Care source',edit:'Edit',status:'Status',statusConfirm:'Change status for this entire record?',photoPath:'Own photo – /local/… (optional)',photoHelp:'Place an image in /config/www/ first. Files in this folder are not private.',layout:'Layout',compact:'Compact',large:'Large images',remote:'Show external species photos (Wikimedia)',back:'Back',noMatch:'No species found. Enter a species manually.',careNote:'Guidance only. Check species-specific needs before buying.',ownPhoto:'Own photo'});
+  Object.assign(labels.da,{growth:'Fotohistorik & vækst',growthAdd:'Ny registrering',growthDate:'Dato',size:'Størrelse (cm)',heads:'Antal koralhoveder',growthNote:'Observation',choosePhoto:'Vælg eller tag billede',growthEmpty:'Ingen registreringer endnu.',growthAdmin:'Fotohistorik kræver en administrator i Home Assistant.',growthBefore:'Første foto',growthAfter:'Seneste foto',growthCompare:'Før & efter',showPhoto:'Vis foto',deleteEntry:'Slet registrering',deleteConfirm:'Slet denne observation og dens foto permanent?',groupGrowth:'Registreringen gælder hele gruppen. Mål kun sammenlignelige dyr eller kolonier.',photoLimit:'Fotos komprimeres til JPEG (maks. 350 KB). Op til 60 fotos og 300 observationer pr. akvarium.',photoError:'Billedet kunne ikke læses eller komprimeres. Prøv JPG eller PNG.',growthPrivate:'Gemmes lokalt i Home Assistant. Kræver administrator.',growthRetry:'Kontrollér historikken inden du prøver igen.',noMeasurement:'Ingen måling',photoPlaceholder:'Indlæser foto…'});
+  Object.assign(labels.en,{growth:'Photo history & growth',growthAdd:'New observation',growthDate:'Date',size:'Size (cm)',heads:'Coral head count',growthNote:'Observation',choosePhoto:'Choose or take a photo',growthEmpty:'No observations yet.',growthAdmin:'Photo history requires a Home Assistant administrator.',growthBefore:'First photo',growthAfter:'Latest photo',growthCompare:'Before & after',showPhoto:'Show photo',deleteEntry:'Delete observation',deleteConfirm:'Permanently delete this observation and its photo?',groupGrowth:'This observation applies to the whole group. Compare equivalent animals or colonies only.',photoLimit:'Photos are compressed to JPEG (max. 350 KB). Up to 60 photos and 300 observations per aquarium.',photoError:'Could not read or compress the image. Try JPG or PNG.',growthPrivate:'Stored locally in Home Assistant. Administrator required.',growthRetry:'Check the history before retrying.',noMeasurement:'No measurement',photoPlaceholder:'Loading photo…'});
+  const jpegData = value=>typeof value==='string' && value.length<=466668 && /^[A-Za-z0-9+/]+={0,2}$/.test(value);
+  async function compressPhoto(file){
+    if(!file || file.size>30*1024*1024)throw Error('Image size or format');
+    const url=URL.createObjectURL(file);
+    try{
+      const image=new Image();
+      await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=url;});
+      if(!image.naturalWidth||!image.naturalHeight)throw Error('Invalid image');
+      const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+      if(!ctx)throw Error('No canvas');
+      for(const limit of [1280,960,640,480]){
+        const ratio=Math.min(1,limit/Math.max(image.naturalWidth,image.naturalHeight));
+        canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));
+        canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(image,0,0,canvas.width,canvas.height);
+        for(const q of [.85,.70,.55]){
+          const encoded=canvas.toDataURL('image/jpeg',q);
+          if(!encoded.startsWith('data:image/jpeg;base64,'))continue;
+          const data=encoded.split(',')[1];
+          if(jpegData(data) && Math.floor(data.length*3/4)-(data.endsWith('==')?2:data.endsWith('=')?1:0)<=350000)return data;
+        }
+      }
+      throw Error('Image exceeds limit');
+    }finally{URL.revokeObjectURL(url);}
+  }
   const categories=['fish','coral','invertebrate','other'];
   const icons={fish:'mdi:fish',coral:'mdi:flower',invertebrate:'mdi:snail',other:'mdi:star-four-points'};
   const dateToday=()=>{ const now=new Date(); return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'); };
@@ -215,7 +243,7 @@
       if(!config || typeof config !== 'object') throw new Error('Invalid SmartReef card configuration');
       const changed=this._config?.aquarium_id!==config.aquarium_id;
       this._config={...config};
-      if(changed){this._generation++;this._data=null;this._loading=false;this._formOpen=false;this._open.clear();this._error='';}
+      if(changed){this._growthView=null;this._generation++;this._data=null;this._loading=false;this._formOpen=false;this._open.clear();this._error='';}
       if(this.isConnected && this._hass && !this._data) this.load(); else this.render();
     }
     set hass(hass){
@@ -274,7 +302,7 @@
     render(){
       if(!this.shadowRoot || !this._config || this._formOpen)return;
       const t=this.t, summary=this._data?.summary;
-      const styles='<style>:host{display:block;color:var(--primary-text-color);font-family:inherit}ha-card{overflow:hidden;background:var(--ha-card-background,var(--card-background-color,#101d2d))}.wrap{padding:16px;display:grid;gap:14px}.top,.line,.actions{display:flex;align-items:center;gap:10px;justify-content:space-between}.top h2{margin:0;font-size:21px;letter-spacing:-.4px}.sub{color:var(--secondary-text-color);font-size:12px}.accent{color:#55bedf}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.stat{background:rgba(62,157,191,.1);border:1px solid rgba(62,157,191,.2);padding:10px 4px;text-align:center;border-radius:12px;min-width:0}.stat strong{display:block;font-size:21px}.stat small{font-size:10px;overflow-wrap:anywhere}.tabs{display:flex;gap:5px;flex-wrap:wrap}button,select,input,textarea{font:inherit;color:inherit}button{border:1px solid var(--divider-color,#37516a);background:transparent;padding:9px 10px;border-radius:10px;cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #55bedf;outline-offset:2px}.selected,.primary{background:#176988;color:white;border-color:#176988}.primary{width:100%;font-weight:600}.group{border-radius:14px;border:1px solid var(--divider-color,#37516a);overflow:hidden}.group summary{list-style:none;padding:14px;cursor:pointer;display:flex;align-items:center;gap:12px;background:rgba(62,157,191,.09)}.group summary::-webkit-details-marker{display:none}.group summary:after{content:"＋";margin-left:auto}.group[open] summary:after{content:"−"}.icon{width:42px;height:42px;border-radius:12px;background:rgba(62,157,191,.15);display:grid;place-items:center;color:#55bedf;flex-shrink:0}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.group-title{font-size:16px;font-weight:600}.record{padding:12px 14px;border-top:1px solid var(--divider-color,#37516a);display:grid;gap:5px}.record strong{overflow-wrap:anywhere}.record .price{white-space:nowrap}.notice{color:#55bedf}.error{color:var(--error-color,#e55);overflow-wrap:anywhere}.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-size:12px;color:var(--secondary-text-color)}.form input,.form select,.form textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--divider-color,#37516a);border-radius:8px;padding:10px;background:var(--card-background-color);color:var(--primary-text-color);font-size:15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.demo{font-size:12px;color:#d9a74f}.total{padding:12px;background:rgba(62,157,191,.09);border-radius:12px}.total strong{font-size:20px}.history{font-size:12px}.notes{white-space:pre-wrap;overflow-wrap:anywhere}.species-photo{margin:0;display:grid;gap:4px;background:rgba(62,157,191,.06)}.species-photo img{width:100%;height:130px;object-fit:cover;display:block}.species-photo.large img{height:auto;max-height:250px;object-fit:contain;background:#0b1727}.species-photo small{padding:4px 10px;color:var(--secondary-text-color);font-size:10px;overflow-wrap:anywhere}.species-photo a,.care a{color:var(--primary-color,#55bedf)}.care{padding:12px 14px;display:grid;gap:8px;font-size:13px;border-top:1px solid var(--divider-color)}.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{padding:5px 8px;border-radius:20px;background:rgba(62,157,191,.15);font-size:11px}.own-photo{width:100%;max-height:180px;object-fit:contain;border-radius:10px}.library-list{display:grid;gap:8px}.library-item{display:grid;border:1px solid var(--divider-color);border-radius:12px;overflow:hidden}.library-item button{text-align:left;margin:8px}.search{font:inherit;padding:10px;border:1px solid var(--divider-color);border-radius:8px;background:var(--card-background-color);color:inherit;width:100%;box-sizing:border-box}.record-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.record-controls select{max-width:100%;border:1px solid var(--divider-color);border-radius:8px;background:var(--card-background-color);padding:8px}.record-controls button{font-size:12px}</style>';
+      const styles='<style>:host{display:block;color:var(--primary-text-color);font-family:inherit}ha-card{overflow:hidden;background:var(--ha-card-background,var(--card-background-color,#101d2d))}.wrap{padding:16px;display:grid;gap:14px}.top,.line,.actions{display:flex;align-items:center;gap:10px;justify-content:space-between}.top h2{margin:0;font-size:21px;letter-spacing:-.4px}.sub{color:var(--secondary-text-color);font-size:12px}.accent{color:#55bedf}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.stat{background:rgba(62,157,191,.1);border:1px solid rgba(62,157,191,.2);padding:10px 4px;text-align:center;border-radius:12px;min-width:0}.stat strong{display:block;font-size:21px}.stat small{font-size:10px;overflow-wrap:anywhere}.tabs{display:flex;gap:5px;flex-wrap:wrap}button,select,input,textarea{font:inherit;color:inherit}button{border:1px solid var(--divider-color,#37516a);background:transparent;padding:9px 10px;border-radius:10px;cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #55bedf;outline-offset:2px}.selected,.primary{background:#176988;color:white;border-color:#176988}.primary{width:100%;font-weight:600}.group{border-radius:14px;border:1px solid var(--divider-color,#37516a);overflow:hidden}.group summary{list-style:none;padding:14px;cursor:pointer;display:flex;align-items:center;gap:12px;background:rgba(62,157,191,.09)}.group summary::-webkit-details-marker{display:none}.group summary:after{content:"＋";margin-left:auto}.group[open] summary:after{content:"−"}.icon{width:42px;height:42px;border-radius:12px;background:rgba(62,157,191,.15);display:grid;place-items:center;color:#55bedf;flex-shrink:0}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.group-title{font-size:16px;font-weight:600}.record{padding:12px 14px;border-top:1px solid var(--divider-color,#37516a);display:grid;gap:5px}.record strong{overflow-wrap:anywhere}.record .price{white-space:nowrap}.notice{color:#55bedf}.error{color:var(--error-color,#e55);overflow-wrap:anywhere}.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-size:12px;color:var(--secondary-text-color)}.form input,.form select,.form textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--divider-color,#37516a);border-radius:8px;padding:10px;background:var(--card-background-color);color:var(--primary-text-color);font-size:15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.demo{font-size:12px;color:#d9a74f}.total{padding:12px;background:rgba(62,157,191,.09);border-radius:12px}.total strong{font-size:20px}.history{font-size:12px}.notes{white-space:pre-wrap;overflow-wrap:anywhere}.species-photo{margin:0;display:grid;gap:4px;background:rgba(62,157,191,.06)}.species-photo img{width:100%;height:130px;object-fit:cover;display:block}.species-photo.large img{height:auto;max-height:250px;object-fit:contain;background:#0b1727}.species-photo small{padding:4px 10px;color:var(--secondary-text-color);font-size:10px;overflow-wrap:anywhere}.species-photo a,.care a{color:var(--primary-color,#55bedf)}.care{padding:12px 14px;display:grid;gap:8px;font-size:13px;border-top:1px solid var(--divider-color)}.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{padding:5px 8px;border-radius:20px;background:rgba(62,157,191,.15);font-size:11px}.own-photo{width:100%;max-height:180px;object-fit:contain;border-radius:10px}.library-list{display:grid;gap:8px}.library-item{display:grid;border:1px solid var(--divider-color);border-radius:12px;overflow:hidden}.library-item button{text-align:left;margin:8px}.search{font:inherit;padding:10px;border:1px solid var(--divider-color);border-radius:8px;background:var(--card-background-color);color:inherit;width:100%;box-sizing:border-box}.record-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.record-controls select{max-width:100%;border:1px solid var(--divider-color);border-radius:8px;background:var(--card-background-color);padding:8px}.record-controls button{font-size:12px}.growth-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.growth-panel,.growth-entry{padding:12px;border:1px solid var(--divider-color);border-radius:12px;display:grid;gap:8px;min-width:0}.growth-entry img,.growth-panel img{width:100%;max-height:230px;object-fit:contain;border-radius:8px;background:rgba(62,157,191,.06)}.growth-panel small{overflow-wrap:anywhere}.growth-size{font-size:19px;font-weight:600;color:var(--primary-color,#55bedf)}.growth-note{white-space:pre-wrap;overflow-wrap:anywhere}</style>';
       let html=styles+'<ha-card><div class="wrap"><div class="top"><div><h2>'+esc(this._config.title||t.title)+'</h2><div class="sub">SMARTREEF · COLLECTION</div></div><button id="refresh" aria-label="'+esc(t.refresh)+'" title="'+esc(t.refresh)+'" '+(this._loading?'disabled':'')+'><ha-icon icon="mdi:refresh"></ha-icon></button></div>';
       if(this._data?.demo_mode)html+='<div class="demo"><ha-icon icon="mdi:flask-outline"></ha-icon> '+esc(t.demo)+'</div>';
       if(this._error)html+='<div class="error" role="alert">'+esc(t.error)+': '+esc(this._error)+'</div>';
@@ -290,7 +318,7 @@
         html+='<details class="group" data-key="'+esc(key)+'" '+(this._open.has(key)?'open':'')+'><summary><div class="icon"><ha-icon icon="'+(icons[first.category]||icons.other)+'"></ha-icon></div><div class="grow"><div class="group-title">'+esc(first.common_name||first.species)+'</div><div class="sub"><i>'+esc(first.species)+'</i></div><div class="sub">'+items.length+' '+esc(t.purchases)+' · '+esc(this.money(cost))+(unknown?' + '+unknown+' '+esc(t.unknown):'')+'</div></div><strong>'+count+'</strong></summary>';
         if(sp){html+=this.speciesPhoto(sp,this._config.layout!=='compact')+this.careInfo(sp);}
         for(const r of [...items].sort((a,b)=>String(a.purchase_date).localeCompare(String(b.purchase_date)))){
-          html+='<div class="record"><div class="line"><strong>'+esc(r.name||r.common_name||r.species)+' × '+esc(r.quantity)+'</strong><strong class="price">'+esc(this.money(r.price_ore))+'</strong></div><div class="sub">'+esc(this.date(r.purchase_date))+(r.shop?' · '+esc(r.shop):'')+'</div><div class="sub">'+esc(t[r.status]||r.status)+'</div>'+(r.notes?'<div class="notes">'+esc(r.notes)+'</div>':'')+(safePhoto(r.photo_path)?'<img class="own-photo" loading="lazy" src="'+esc(r.photo_path)+'" alt="'+esc(t.ownPhoto)+'">':'')+'<div class="record-controls"><button data-edit="'+esc(r.id)+'"><ha-icon icon="mdi:pencil"></ha-icon> '+esc(t.edit)+'</button><label>'+esc(t.status)+' <select data-status="'+esc(r.id)+'">'+['active','quarantine','sold','deceased'].map(k=>'<option value="'+k+'" '+(r.status===k?'selected':'')+'>'+esc(t[k])+'</option>').join('')+'</select></label></div></div>';
+          html+='<div class="record"><div class="line"><strong>'+esc(r.name||r.common_name||r.species)+' × '+esc(r.quantity)+'</strong><strong class="price">'+esc(this.money(r.price_ore))+'</strong></div><div class="sub">'+esc(this.date(r.purchase_date))+(r.shop?' · '+esc(r.shop):'')+'</div><div class="sub">'+esc(t[r.status]||r.status)+'</div>'+(r.notes?'<div class="notes">'+esc(r.notes)+'</div>':'')+(safePhoto(r.photo_path)?'<img class="own-photo" loading="lazy" src="'+esc(r.photo_path)+'" alt="'+esc(t.ownPhoto)+'">':'')+'<div class="record-controls"><button data-edit="'+esc(r.id)+'"><ha-icon icon="mdi:pencil"></ha-icon> '+esc(t.edit)+'</button><button data-growth="'+esc(r.id)+'"><ha-icon icon="mdi:camera-outline"></ha-icon> '+esc(t.growth)+'</button><label>'+esc(t.status)+' <select data-status="'+esc(r.id)+'">'+['active','quarantine','sold','deceased'].map(k=>'<option value="'+k+'" '+(r.status===k?'selected':'')+'>'+esc(t[k])+'</option>').join('')+'</select></label></div></div>';
         }html+='</details>';
       }
       if(!groups.length)html+='<div class="sub">'+esc(t.empty)+'</div>';
@@ -303,6 +331,7 @@
       this.shadowRoot.getElementById('add').onclick=()=>this.showLibrary();
       this.shadowRoot.getElementById('library').onclick=()=>this.showLibrary();
       this.shadowRoot.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const r=this._data.records.find(x=>x.id===b.dataset.edit);if(r)this.showForm(null,r);});
+      this.shadowRoot.querySelectorAll('[data-growth]').forEach(b=>b.onclick=()=>{const r=this._data.records.find(x=>x.id===b.dataset.growth);if(r)this.showGrowth(r);});
       this.shadowRoot.querySelectorAll('[data-status]').forEach(el=>el.onchange=async()=>{
         const r=this._data.records.find(x=>x.id===el.dataset.status), status=el.value;
         if(!r)return;
@@ -313,6 +342,107 @@
         finally{this._busy=false;await this.load();}
       });
       this.shadowRoot.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.style.display='none';}));
+    }
+    growthAction(record,type,data={}){
+      const aquarium=this._config?.aquarium_id||this._data?.aquarium_id;
+      if(!aquarium)throw Error('Missing aquarium ID');
+      return this._hass.callWS({type:'smartreef/growth/'+type,aquarium_id:aquarium,record_id:record.id,...data});
+    }
+    growthMeasurement(o){
+      const t=this.t, nf=new Intl.NumberFormat(this.locale,{maximumFractionDigits:2});
+      return [o.size_cm!=null?nf.format(o.size_cm)+' cm':'',o.heads!=null?nf.format(o.heads)+' · '+t.heads:''].filter(Boolean).join(' · ');
+    }
+    async growthImage(record,observation,node,view){
+      if(!node||!observation?.has_photo)return;
+      try{
+        const result=await this.growthAction(record,'photo',{observation_id:observation.id});
+        if(this._growthView!==view||!node.isConnected)return;
+        if(!jpegData(result.photo))throw Error('Invalid JPEG data');
+        const image=document.createElement('img');image.alt=this.date(observation.date);
+        image.src='data:image/jpeg;base64,'+result.photo;
+        image.onerror=()=>{node.textContent=this.t.photoError;};
+        node.replaceChildren(image);
+      }catch(e){if(this._growthView===view&&node.isConnected)node.textContent=this.t.photoError;}
+    }
+    async showGrowth(record){
+      if(this._busy||!this._data)return;
+      const t=this.t,wrap=this.shadowRoot.querySelector('.wrap'),view={};
+      this._growthView=view;this._formOpen=true;
+      const heading=()=>'<div class="top"><div><h2>'+esc(t.growth)+'</h2><div class="sub">'+esc(record.name||record.common_name||record.species)+'</div></div><button id="growth-back">'+esc(t.back)+'</button></div>';
+      const back=()=>{if(this._busy)return;this._growthView=null;this._formOpen=false;this.render();this.load();};
+      wrap.innerHTML=heading()+'<div class="sub">'+esc(t.loading)+'</div>';
+      wrap.querySelector('#growth-back').onclick=back;
+      if(this._hass?.user?.is_admin===false){wrap.innerHTML=heading()+'<div class="sub">'+esc(t.growthAdmin)+'</div>';wrap.querySelector('#growth-back').onclick=back;return;}
+      let entries;
+      try{
+        const result=await this.growthAction(record,'list');
+        if(this._growthView!==view)return;
+        if(!Array.isArray(result.observations))throw Error('Invalid observations');
+        entries=result.observations;
+      }catch(e){
+        if(this._growthView!==view)return;
+        wrap.innerHTML=heading()+'<div class="error">'+esc(e?.message||String(e))+'</div>';
+        wrap.querySelector('#growth-back').onclick=back;return;
+      }
+      const photos=entries.filter(o=>o.has_photo),first=photos[0],last=photos[photos.length-1];
+      const measurements=entries.filter(o=>o.size_cm!=null||o.heads!=null);
+      const latest=measurements[measurements.length-1];
+      const panel=(o,id,label)=>'<div class="growth-panel"><strong>'+esc(label)+'</strong><div id="'+id+'" class="sub">'+esc(t.photoPlaceholder)+'</div><small>'+esc(this.date(o.date))+'</small><small>'+esc(this.growthMeasurement(o)||t.noMeasurement)+'</small></div>';
+      wrap.innerHTML=heading()+'<div class="sub">'+esc(t.growthPrivate)+'</div>'+
+        (record.quantity>1?'<div class="sub">'+esc(t.groupGrowth)+'</div>':'')+
+        (latest?'<div class="growth-size">'+esc(this.growthMeasurement(latest))+'</div><div class="sub">'+esc(this.date(latest.date))+'</div>':'')+
+        (photos.length>=2?'<strong>'+esc(t.growthCompare)+'</strong><div class="growth-compare">'+panel(first,'growth-first',t.growthBefore)+panel(last,'growth-last',t.growthAfter)+'</div>':photos.length===1?panel(first,'growth-first',t.growthBefore):'')+
+        '<button class="primary" id="growth-add"><ha-icon icon="mdi:camera-plus-outline"></ha-icon> '+esc(t.growthAdd)+'</button>'+
+        (entries.length?'':'<div class="sub">'+esc(t.growthEmpty)+'</div>')+
+        [...entries].reverse().map(o=>'<div class="growth-entry"><strong>'+esc(this.date(o.date))+'</strong>'+
+          (this.growthMeasurement(o)?'<div class="growth-size">'+esc(this.growthMeasurement(o))+'</div>':'')+
+          (o.note?'<div class="growth-note">'+esc(o.note)+'</div>':'')+
+          (o.has_photo?'<button data-photo="'+esc(o.id)+'">'+esc(t.showPhoto)+'</button><div data-image="'+esc(o.id)+'"></div>':'')+
+          '<button data-delete="'+esc(o.id)+'">'+esc(t.deleteEntry)+'</button></div>').join('');
+      wrap.querySelector('#growth-back').onclick=back;
+      wrap.querySelector('#growth-add').onclick=()=>this.showGrowthForm(record);
+      if(first)this.growthImage(record,first,wrap.querySelector('#growth-first'),view);
+      if(photos.length>=2)this.growthImage(record,last,wrap.querySelector('#growth-last'),view);
+      wrap.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>{
+        const o=entries.find(x=>x.id===b.dataset.photo);
+        const node=[...wrap.querySelectorAll('[data-image]')].find(x=>x.dataset.image===b.dataset.photo);
+        if(o&&node){b.disabled=true;node.textContent=t.photoPlaceholder;this.growthImage(record,o,node,view);}
+      });
+      wrap.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{
+        if(this._busy||!window.confirm(t.deleteConfirm))return;
+        this._busy=true;b.disabled=true;
+        try{await this.growthAction(record,'delete',{observation_id:b.dataset.delete});}
+        catch(e){window.alert(e?.message||String(e));}
+        finally{this._busy=false;if(this._growthView===view)this.showGrowth(record);}
+      });
+    }
+    showGrowthForm(record){
+      if(this._busy)return;
+      const t=this.t,wrap=this.shadowRoot.querySelector('.wrap'),view={};
+      this._growthView=view;
+      wrap.innerHTML='<div class="top"><h2>'+esc(t.growthAdd)+'</h2><button id="growth-cancel">'+esc(t.cancel)+'</button></div><form class="form"><label>'+esc(t.growthDate)+'<input type="date" name="date" required value="'+dateToday()+'"></label><label>'+esc(t.choosePhoto)+'<input name="file" type="file" accept="image/*"></label><small>'+esc(t.photoLimit)+'</small><label>'+esc(t.size)+'<input name="size_cm" type="number" min="0.01" max="1000" step="0.01"></label>'+
+        (record.category==='coral'?'<label>'+esc(t.heads)+'<input name="heads" type="number" min="0" max="100000" step="1"></label>':'')+
+        '<label>'+esc(t.growthNote)+'<textarea name="note" rows="3" maxlength="2000"></textarea></label><div class="error" id="growth-error" role="alert"></div><button type="submit" class="primary" id="growth-save">'+esc(t.save)+'</button></form>';
+      const cancel=wrap.querySelector('#growth-cancel'),form=wrap.querySelector('form'),save=wrap.querySelector('#growth-save'),error=wrap.querySelector('#growth-error');
+      cancel.onclick=()=>{if(!this._busy)this.showGrowth(record);};
+      form.onsubmit=async e=>{
+        e.preventDefault();if(this._busy||!form.reportValidity())return;
+        const values=new FormData(form),file=form.elements.namedItem('file').files[0];
+        const data={date:values.get('date'),note:String(values.get('note')||'').trim()};
+        for(const k of ['size_cm','heads'])if(values.get(k)!=null&&values.get(k)!=='')data[k]=Number(values.get(k));
+        if(!file&&!data.note&&data.size_cm==null&&data.heads==null){error.textContent=t.growthEmpty;return;}
+        this._busy=true;cancel.disabled=true;save.disabled=true;save.textContent=t.saving;error.textContent='';
+        let submitted=false;
+        try{
+          if(file){try{data.photo=await compressPhoto(file);}catch(e){throw Error(t.photoError);}}
+          if(this._growthView!==view)return;
+          submitted=true;
+          await this.growthAction(record,'add',data);
+          this._busy=false;if(this._growthView===view)this.showGrowth(record);
+        }catch(e){
+          if(this._growthView===view){error.textContent=(submitted?t.growthRetry+' ':'')+(e?.message||String(e));save.disabled=submitted;save.textContent=t.save;cancel.disabled=false;}
+        }finally{this._busy=false;}
+      };
     }
     showLibrary(){
       if(this._busy||!this._data)return;
