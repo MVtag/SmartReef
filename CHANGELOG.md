@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 RC1 (not stable)
+- Overview card: livestock, manual water values, tasks, dosing inventory, recent events and optional dashboard links.
+- Optional unified module for fresh installs; coral/wave branding in Overview.
+- Marketplace instructions, required metadata retained; isolated static route error handling.
+- Existing six frontend cards and data stores unchanged. Live acceptance testing pending.
+
 ## 0.9.0 alpha
 - Read-only Live Aquarium & Sump card with generic schematic, signal-based animations and 19 configurable Home Assistant mappings.
 - Explicit isolated demo mode, unknown/unavailable states, numeric units, reduced-motion support and visual editor.

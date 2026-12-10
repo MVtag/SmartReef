@@ -44,23 +44,15 @@ async def async_setup(hass, config):
     register_maintenance_commands(hass)
     register_dosing_commands(hass)
     # Serve only the packaged card, never local aquarium data.
-    try:
-        await hass.http.async_register_static_paths([
-            StaticPathConfig('/smartreef/frontend/smartreef-collection-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-collection-card.js'), False),
-            StaticPathConfig('/smartreef/frontend/smartreef-water-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-water-card.js'), False),
-            StaticPathConfig('/smartreef/frontend/smartreef-logbook-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-logbook-card.js'), False),
-            StaticPathConfig('/smartreef/frontend/smartreef-maintenance-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-maintenance-card.js'), False),
-            StaticPathConfig('/smartreef/frontend/smartreef-dosing-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-dosing-card.js'), False),
-            StaticPathConfig('/smartreef/frontend/smartreef-aquarium-card.js',
-                             str(Path(__file__).parent / 'frontend' / 'smartreef-aquarium-card.js'), False)
-        ])
-    except Exception:
-        _LOGGER.exception('Unable to register SmartReef card resource; integration remains available')
+    modules = ("smartreef-collection-card.js", "smartreef-water-card.js", "smartreef-logbook-card.js", "smartreef-maintenance-card.js", "smartreef-dosing-card.js", "smartreef-aquarium-card.js", "smartreef-overview-card.js", "smartreef-all.js")
+    for module in modules:
+        try:
+            await hass.http.async_register_static_paths([
+                StaticPathConfig(f"/smartreef/frontend/{module}",
+                                 str(Path(__file__).parent / "frontend" / module), False)
+            ])
+        except Exception:
+            _LOGGER.exception("Unable to register SmartReef resource %s", module)
 
     def get_storage(call):
         stores = hass.data[DOMAIN]

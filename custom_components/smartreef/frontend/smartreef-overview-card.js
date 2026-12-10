@@ -1,0 +1,65 @@
+/* SmartReef Overview 1.0.0rc1 — read-only, existing APIs */
+(()=>{
+const TAG='smartreef-overview-card',esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const METRICS={kh:['KH','dKH'],calcium:['Ca','ppm'],magnesium:['Mg','ppm'],nitrate:['NO₃','ppm'],phosphate:['PO₄','ppm'],ammonia:['NH₃/NH₄⁺','ppm'],nitrite:['NO₂','ppm'],ph:['pH',''],salinity:['Salt','ppt'],temperature:['Temp','°C']};
+const LINKS={collection:'My Reef Collection',water:'Water Lab',logbook:'Logbook',maintenance:'Maintenance',dosing:'Dosing Station',aquarium:'Live Aquarium'};
+const L={da:{title:'SmartReef Overview',demo:'Demotilstand – testregistreringer',loading:'Henter akvarieoverblik…',refresh:'Opdatér',admin:'Kræver administratoradgang.',active:'Aktive dyr',fish:'Fisk',coral:'Koraller',invertebrate:'Hvirvelløse',other:'Øvrige',cost:'Registrerede køb',unknownCosts:'køb uden pris',water:'Seneste manuelle vandmålinger',unknown:'Ikke målt',unset:'Intet mål',ok:'Inden for mål',outside:'Uden for mål',maintenance:'Vedligeholdelse',overdue:'Overskredet',today:'I dag',upcoming:'Planlagt',dosing:'Doseringsbeholdere – manuelt niveau',days:'dage',low:'Kontrollér niveau',recent:'Seneste hændelser',noData:'Ingen registreringer',channel:'Kanal',notConfigured:'Ikke konfigureret',source:'Registreret',links:'Genveje',linkHelp:'Valgfrie lokale dashboardstier',cardTitle:'Kortets titel',aquarium:'Akvarie-ID (valgfrit ved ét akvarium)',manual:'Gemte manuelle data – ikke en sikkerheds- eller live-driftsstatus.',unavailable:'Kunne ikke hente data',purchase:'Nyt dyr',status:'Statusændring',edit:'Dyr redigeret',growth:'Foto & vækst',note:'Notat',water_change:'Vandskifte',feeding:'Fodring',equipment:'Udstyr',observation:'Observation',waterEvent:'Vandmåling'},
+en:{title:'SmartReef Overview',demo:'Demo mode – test records',loading:'Loading aquarium overview…',refresh:'Refresh',admin:'Administrator access required.',active:'Active livestock',fish:'Fish',coral:'Corals',invertebrate:'Invertebrates',other:'Other',cost:'Recorded purchases',unknownCosts:'purchases without price',water:'Latest manual water readings',unknown:'Not measured',unset:'No target',ok:'Within target',outside:'Outside target',maintenance:'Maintenance',overdue:'Overdue',today:'Today',upcoming:'Upcoming',dosing:'Dosing reservoirs – manual level',days:'days',low:'Check level',recent:'Recent events',noData:'No records',channel:'Channel',notConfigured:'Not configured',source:'Recorded',links:'Shortcuts',linkHelp:'Optional local dashboard paths',cardTitle:'Card title',aquarium:'Aquarium ID (optional for one aquarium)',manual:'Saved manual data – not a safety or live operating status.',unavailable:'Unable to retrieve data',purchase:'New livestock',status:'Status changed',edit:'Livestock edited',growth:'Photo & growth',note:'Note',water_change:'Water change',feeding:'Feeding',equipment:'Equipment',observation:'Observation',waterEvent:'Water test'}};
+const localPath=v=>typeof v==='string'&&/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\/?$/.test(v);
+const status=(v,b)=>v==null?'unknown':!Array.isArray(b)?'unset':v>=b[0]&&v<=b[1]?'ok':'outside';
+const logo='<svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="17" fill="#208eac"/><path d="M12 43 Q22 37 32 43 T52 43 M12 49 Q22 43 32 49 T52 49 M31 38V19 M31 30L23 22 M31 26L39 16 M39 38V29L45 23 M23 38V32L17 27" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>';
+const css='<style>:host{display:block;color:var(--primary-text-color);font:inherit}.wrap{padding:16px;display:grid;gap:14px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}h2,h3{margin:0}h2{font-size:21px}h3{font-size:16px}.sub{color:var(--secondary-text-color);font-size:12px;overflow-wrap:anywhere}.panel,.tile{padding:10px;border:1px solid var(--divider-color);border-radius:12px;display:grid;gap:8px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}.tile{background:rgba(38,155,190,.07);gap:5px}.tile strong{font-size:20px;overflow-wrap:anywhere}.ok{color:#39ad91}.outside,.warn{color:var(--warning-color,#d89a39)}.bar{height:6px;border-radius:4px;background:var(--divider-color);overflow:hidden}.bar span{display:block;height:100%;background:#38aaca}.line{display:grid;gap:5px;border-top:1px solid var(--divider-color);padding:9px 0;overflow-wrap:anywhere}.shortcut{padding:10px;text-decoration:none;color:var(--primary-text-color);border:1px solid var(--divider-color);border-radius:9px}button{background:transparent;cursor:pointer;border:1px solid var(--divider-color);color:inherit;border-radius:9px;padding:8px}.error{color:var(--error-color,#e55);overflow-wrap:anywhere}</style>';
+class Card extends HTMLElement{
+ constructor(){super();this.attachShadow({mode:'open'});this.seq=0;this.loading=false;}
+ static getStubConfig(){return {type:'custom:'+TAG,title:'SmartReef Overview'};}
+ static getConfigElement(){return document.createElement(TAG+'-editor');}
+ getCardSize(){return 10;}getGridOptions(){return {columns:12,min_columns:6,rows:'auto'};}
+ get t(){return L[this.h?.language?.startsWith('da')?'da':'en'];}
+ get locale(){return this.h?.language?.startsWith('da')?'da-DK':'en-GB';}
+ fmt(v){return v==null?'—':new Intl.NumberFormat(this.locale,{maximumFractionDigits:3}).format(v);}
+ date(v,only=false){if(!v)return '—';const d=new Date(only?v+'T12:00:00':v);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(this.locale,only?{dateStyle:'medium'}:{dateStyle:'short',timeStyle:'short'}).format(d):'—';}
+ setConfig(c){const changed=!this.c||c.aquarium_id!==this.c.aquarium_id;this.c={...c};if(changed){this.seq++;this.d=null;this.error='';this.loading=false;}this.render();if(this.isConnected&&this.h&&!this.d)this.load();}
+ set hass(h){const old=this.h;this.h=h;if(!old||old.language!==h.language||old.user?.is_admin!==h.user?.is_admin)this.render();if(this.isConnected&&this.c&&!this.d&&!this.loading&&!this.error)this.load();}
+ connectedCallback(){this.render();this.load();if(!this.timer)this.timer=setInterval(()=>this.load(),60000);}
+ disconnectedCallback(){clearInterval(this.timer);this.timer=null;}
+ async load(){if(!this.h||!this.c||this.loading||this.h.user?.is_admin===false)return;this.loading=true;const seq=++this.seq;try{
+ const id=this.c.aquarium_id;const water=await this.h.callWS({type:'smartreef/water/list',...(id?{aquarium_id:id}:{})});
+ if(seq!==this.seq)return;
+ const target={aquarium_id:water.aquarium_id};
+ const calls=[this.h.callWS({type:'call_service',domain:'smartreef',service:'get_collection',service_data:target,return_response:true}),this.h.callWS({type:'smartreef/maintenance/list',...target}),this.h.callWS({type:'smartreef/dosing/list',...target}),this.h.callWS({type:'smartreef/logbook/list',...target,group:'all',offset:0,limit:5})];
+ const [collection,maintenance,dosing,logbook]=await Promise.allSettled(calls);
+ if(seq!==this.seq)return;
+ this.d={water,collection:collection.status==='fulfilled'?collection.value.response?.summary:null,maintenance:maintenance.status==='fulfilled'?maintenance.value:null,dosing:dosing.status==='fulfilled'?dosing.value:null,logbook:logbook.status==='fulfilled'?logbook.value:null};this.error='';
+ }catch(e){if(seq===this.seq){this.d=null;this.error=e?.message||String(e);}}finally{if(seq===this.seq){this.loading=false;this.render();}}}
+ shell(body){this.shadowRoot.innerHTML=css+'<ha-card><div class="wrap">'+body+'</div></ha-card>';const b=this.shadowRoot.getElementById('refresh');if(b)b.onclick=()=>this.load();}
+ render(){if(!this.c)return;const t=this.t,d=this.d;let out='<div class="top"><div class="brand">'+logo+'<div><h2>'+esc(this.c.title||t.title)+'</h2><div class="sub">'+esc(d?.water?.aquarium_name||'SMARTREEF')+'</div></div></div><button id="refresh" title="'+esc(t.refresh)+'" aria-label="'+esc(t.refresh)+'"><ha-icon icon="mdi:refresh"></ha-icon></button></div>';
+ if(this.h?.user?.is_admin===false){this.shell(out+'<div class="sub">'+esc(t.admin)+'</div>');return;}
+ if(this.error)out+='<div class="error" role="alert">'+esc(this.error)+'</div>';
+ if(!d){this.shell(out+'<div class="sub">'+esc(this.error?'':t.loading)+'</div>');return;}
+ if(d.water.demo_mode)out+='<div class="warn">'+esc(t.demo)+'</div>';
+ const tile=(label,value,extra='')=>'<div class="tile"><span class="sub">'+esc(label)+'</span><strong>'+esc(value)+'</strong>'+extra+'</div>';
+ const panel=(name,body)=>'<div class="panel"><h3>'+esc(name)+'</h3>'+body+'</div>',bad='<div class="error">'+esc(t.unavailable)+'</div>',empty='<div class="sub">'+esc(t.noData)+'</div>';
+ const c=d.collection;
+ out+=panel(LINKS.collection,c?'<div class="grid">'+tile(t.active,this.fmt(c.active_total))+tile(t.cost,new Intl.NumberFormat(this.locale,{style:'currency',currency:'DKK'}).format(c.spent_ore/100),'<span class="sub">'+esc(c.unknown_prices+' '+t.unknownCosts)+'</span>')+['fish','coral','invertebrate','other'].map(k=>tile(t[k],this.fmt(c.counts[k]))).join('')+'</div>':bad);
+ out+=panel(t.water,'<div class="grid">'+Object.entries(METRICS).map(([k,m])=>{const r=d.water.latest?.[k],s=status(r?.value,d.water.targets?.[k]);return tile(m[0],r?this.fmt(r.value)+' '+m[1]:'—','<span class="sub '+s+'">'+esc(t[s])+'</span>'+(r?'<span class="sub">'+esc(this.date(r.measured_at))+'</span>':''));}).join('')+'</div>');
+ const tasks=d.maintenance?.tasks;
+ out+=panel(t.maintenance,Array.isArray(tasks)?'<div class="grid">'+['overdue','today','upcoming'].map(k=>tile(t[k],tasks.filter(x=>x.status===k).length)).join('')+'</div>'+(tasks.filter(x=>x.active).slice(0,5).map(x=>'<div class="line"><strong>'+esc(x.title)+'</strong><span class="sub">'+esc(this.date(x.due_date,true)+' · '+t[x.status])+'</span></div>').join('')||empty):bad);
+ const channels=d.dosing?.channels;
+ out+=panel(t.dosing,Array.isArray(channels)?channels.map(c=>{const configured=c.capacity_ml!=null,pct=configured&&c.remaining_ml!=null?Math.min(100,Math.max(0,c.remaining_ml/c.capacity_ml*100)):null;return '<div class="line"><div class="row"><strong>'+esc(c.label||t.channel+' '+c.channel)+'</strong><span class="sub">'+esc(configured?this.fmt(c.remaining_ml)+' / '+this.fmt(c.capacity_ml)+' ml':t.notConfigured)+'</span></div>'+(pct==null?'':'<div class="bar"><span style="width:'+pct+'%"></span></div>')+(configured?'<div class="sub">'+esc(c.estimated_days==null?'—':this.fmt(c.estimated_days)+' '+t.days)+' · '+esc(t.source+': '+this.date(c.level_updated_at))+'</div>':'')+(c.low?'<div class="warn">'+esc(t.low)+'</div>':'')+'</div>';}).join(''):bad);
+ out+=panel(t.recent,Array.isArray(d.logbook?.entries)?d.logbook.entries.map(e=>'<div class="line"><strong>'+esc(e.title||(e.kind==='water'?t.waterEvent:t[e.kind])||e.kind)+'</strong><span class="sub">'+esc([e.name,this.date(e.when,e.date_only)].filter(Boolean).join(' · '))+'</span></div>').join('')||empty:bad);
+ const links=Object.entries(LINKS).filter(([k])=>localPath(this.c.links?.[k]));if(links.length)out+=panel(t.links,'<div class="grid">'+links.map(([k,n])=>'<a class="shortcut" href="'+esc(this.c.links[k])+'">'+esc(n)+'</a>').join('')+'</div>');
+ this.shell(out+'<div class="sub">'+esc(t.manual)+'</div>');
+ }
+}
+class Editor extends HTMLElement{
+ constructor(){super();this.attachShadow({mode:'open'});}
+ setConfig(c){this.c={...c};this.render();}
+ set hass(h){this.h=h;if(!this.shadowRoot.querySelector('input'))this.render();}
+ render(){if(!this.c)return;const t=L[this.h?.language?.startsWith('da')?'da':'en'];this.shadowRoot.innerHTML='<style>label{display:grid;gap:5px;margin:12px 0}input{font:inherit;color:inherit;background:var(--card-background-color);padding:8px;border:1px solid var(--divider-color);border-radius:8px}</style><label>'+esc(t.cardTitle)+'<input data-key="title" value="'+esc(this.c.title||'')+'"></label><label>'+esc(t.aquarium)+'<input data-key="aquarium_id" value="'+esc(this.c.aquarium_id||'')+'"></label><p>'+esc(t.linkHelp)+'</p>'+Object.entries(LINKS).map(([k,n])=>'<label>'+esc(n)+'<input data-link="'+k+'" placeholder="/smartreef/'+k+'" value="'+esc(this.c.links?.[k]||'')+'"></label>').join('');
+ this.shadowRoot.querySelectorAll('input').forEach(el=>el.onchange=()=>{const c={...this.c,links:{...this.c.links}},v=el.value.trim();if(el.dataset.link){if(v&&!localPath(v)){el.setCustomValidity('Use a local dashboard path');el.reportValidity();return;}el.setCustomValidity('');if(v)c.links[el.dataset.link]=v;else delete c.links[el.dataset.link];}else if(v)c[el.dataset.key]=v;else delete c[el.dataset.key];this.c=c;this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:c},bubbles:true,composed:true}));});
+ }
+}
+if(!customElements.get(TAG))customElements.define(TAG,Card);
+if(!customElements.get(TAG+'-editor'))customElements.define(TAG+'-editor',Editor);
+window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,name:'SmartReef Overview',description:'Read-only aquarium summary',preview:true});
+})();
