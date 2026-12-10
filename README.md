@@ -1,4 +1,4 @@
-# SmartReef v0.3.1 — alpha
+# SmartReef v0.3.2 — alpha
 
 Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. No equipment control, direct photo upload or water tests yet.
 
@@ -16,7 +16,7 @@ The repository follows the HACS custom integration structure. HACS/custom reposi
 
 One HACS Integration repository contains both backend and frontend. After updating SmartReef and restarting Home Assistant, add a dashboard resource once (Settings → Dashboards → Resources; enable Advanced Mode if necessary):
 
-- URL: `/smartreef/frontend/smartreef-collection-card.js?v=0.3.1`
+- URL: `/smartreef/frontend/smartreef-collection-card.js?v=0.3.2`
 - Type: JavaScript module
 
 For YAML resource mode, add that URL as a module in the Lovelace resources configuration instead. Do not add a second HACS Dashboard repository. Reload the browser and search for My Reef Collection in the card picker, or use:
@@ -77,7 +77,7 @@ Test the bundled collection card in Home Assistant, then add editing, photo hist
 
 ## v0.3.0 Species Library
 
-Six starter entries: Ocellaris clownfish, Royal gramma, Firefish, Cleaner shrimp, Torch coral and Regal blue tang (Dory). Dory is searchable by its common names and carries an explicit small-tank warning; inclusion is not a stocking recommendation. Search in Danish, English or Latin; choose an entry to prefill the purchase form, or enter any species manually. Expand a species group to see the photo and care summary. Individual purchase dates and IDs remain separate. Use Edit to replace details, or the status selector to change an entire record/group. Old records without photos remain compatible. Optional personal photo: place a jpg/jpeg/png/webp file in `/config/www/reef/` and enter `/local/reef/filename.jpg`. **Do not place sensitive pictures there: HA serves `/local/` files without authentication.** Direct upload and photo history are not implemented. Stock photos are not photos of your own animals. Stock photos are loaded by the browser from Wikimedia (no referrer; Wikimedia can see the client's IP); set `external_images: false` to disable these requests. Set `layout: compact` or `layout: large`. Care profiles are general guidance, not compatibility guarantees. Verify requirements before stocking.
+Six starter entries: Ocellaris clownfish, Royal gramma, Firefish, Cleaner shrimp, Torch coral and Regal blue tang. The search alias Dory remains available, and the species carries an explicit small-tank warning; inclusion is not a stocking recommendation. Search in Danish, English or Latin; choose an entry to prefill the purchase form, or enter any species manually. Expand a species group to see the photo and care summary. Individual purchase dates and IDs remain separate. Use Edit to replace details, or the status selector to change an entire record/group. Old records without photos remain compatible. Optional personal photo: place a jpg/jpeg/png/webp file in `/config/www/reef/` and enter `/local/reef/filename.jpg`. **Do not place sensitive pictures there: HA serves `/local/` files without authentication.** Direct upload and photo history are not implemented. Stock photos are not photos of your own animals. Stock photos are loaded by the browser from Wikimedia (no referrer; Wikimedia can see the client's IP); set `external_images: false` to disable these requests. Set `layout: compact` or `layout: large`. Care profiles are general guidance, not compatibility guarantees. Verify requirements before stocking.
 
 ### Photo attribution
 
@@ -89,4 +89,4 @@ Six starter entries: Ocellaris clownfish, Royal gramma, Firefish, Cleaner shrimp
 
 - [Paracanthurus hepatus](https://commons.wikimedia.org/wiki/File:Paracanthurus_hepatus_-_Wilhelma_01.jpg) — H. Zell, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), Wikimedia Commons; resized by Wikimedia and may be cropped on display. [Care source](https://www.qualitymarine.com/quality-marine/fish/tangs/paracanthurus/blue-hippo-31506/).
 
-Photographs retain their original licenses; the SmartReef code is MIT. Updating the resource query to `?v=0.3.1` avoids stale browser caches. No new HACS repository required.
+Photographs retain their original licenses; the SmartReef code is MIT. Updating the resource query to `?v=0.3.2` avoids stale browser caches. No new HACS repository required.

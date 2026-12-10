@@ -1,4 +1,4 @@
-/* SmartReef Collection Card v0.3.1 alpha. No external dependencies. */
+/* SmartReef Collection Card v0.3.2 alpha. No external dependencies. */
 (() => {
   const TAG = 'smartreef-collection-card';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -149,8 +149,8 @@
   },
   {
     "species": "Paracanthurus hepatus",
-    "da": "Paletkirurg (Dory)",
-    "en": "Regal blue tang (Dory)",
+    "da": "Paletkirurg",
+    "en": "Regal blue tang",
     "category": "fish",
     "aliases": [
       "Dory",
