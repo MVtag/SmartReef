@@ -1,4 +1,4 @@
-/* SmartReef Collection Card v0.3.0 alpha. No external dependencies. */
+/* SmartReef Collection Card v0.3.1 alpha. No external dependencies. */
 (() => {
   const TAG = 'smartreef-collection-card';
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -146,11 +146,53 @@
       "Stabile vandværdier, passende lys og indirekte strøm. Hold afstand til andre koraller.",
       "Stable water chemistry, suitable light and indirect flow. Allow space from other corals."
     ]
+  },
+  {
+    "species": "Paracanthurus hepatus",
+    "da": "Paletkirurg (Dory)",
+    "en": "Regal blue tang (Dory)",
+    "category": "fish",
+    "aliases": [
+      "Dory",
+      "Dorry",
+      "Blue tang",
+      "Hippo tang",
+      "Palette surgeonfish",
+      "Palette tang",
+      "Paletkirurgfisk"
+    ],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Paracanthurus_hepatus_-_Wilhelma_01.jpg/960px-Paracanthurus_hepatus_-_Wilhelma_01.jpg",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Paracanthurus_hepatus_-_Wilhelma_01.jpg",
+    "source": "https://www.qualitymarine.com/quality-marine/fish/tangs/paracanthurus/blue-hippo-31506/",
+    "sourceName": "Quality Marine",
+    "level": [
+      "Moderat til svær",
+      "Moderate to advanced"
+    ],
+    "reef": [
+      "Normalt reef safe",
+      "Usually reef safe"
+    ],
+    "temperament": [
+      "Aktiv; kan være territorial over for andre kirurgfisk",
+      "Active; may be territorial toward other tangs"
+    ],
+    "care": [
+      "Voksenstørrelse omkring 30 cm. Kræver lang, fri svømmeplads, skjul og varieret marint foder med alger. Anbefalet mindst ca. 680 liter (180 US gallons).",
+      "Adult size around 30 cm. Needs long open swimming space, shelter and a varied marine diet including algae. Recommended minimum approximately 680 litres (180 US gallons)."
+    ],
+    "warning": [
+      "Ikke egnet til Aqua Medic Armatus 250 eller tilsvarende små akvarier – heller ikke som permanent hjem for en ung fisk.",
+      "Not suitable for Aqua Medic Armatus 250 or similar small aquariums, including as a permanent home for a juvenile."
+    ]
   }
 ];
   const norm = v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
   const findSpecies = v=>library.find(s=>norm(s.species)===norm(v));
-  const searchLibrary = v=>library.filter(s=>norm([s.species,s.da,s.en,s.category].join(' ')).includes(norm(v)));
+  const searchLibrary = v=>library.filter(s=>norm([s.species,s.da,s.en,s.category,...(s.aliases||[])].join(' ')).includes(norm(v)));
   const safePhoto = v=>typeof v==='string' && /^\/local\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)$/i.test(v) && !v.split('/').some(s=>s==='.'||s==='..');
   Object.assign(labels.da,{library:'Artsbibliotek',search:'Søg på dansk, engelsk eller latin',custom:'Indtast selv en art',care:'Pasning',photo:'Artsfoto (ikke dit eget dyr)',source:'Pasningskilde',edit:'Rediger',status:'Status',statusConfirm:'Skift status for hele registreringen?',photoPath:'Eget billede – /local/… (valgfrit)',photoHelp:'Læg et foto i /config/www/ først. Filer i denne mappe er ikke private.',layout:'Layout',compact:'Kompakt',large:'Store billeder',remote:'Vis eksterne artsfotos (Wikimedia)',back:'Tilbage',noMatch:'Ingen arter fundet. Du kan indtaste en art selv.',careNote:'Vejledende. Kontrollér artens konkrete behov før køb.',ownPhoto:'Eget billede'});
   Object.assign(labels.en,{library:'Species library',search:'Search in Danish, English or Latin',custom:'Enter a species manually',care:'Care',photo:'Species photo (not your animal)',source:'Care source',edit:'Edit',status:'Status',statusConfirm:'Change status for this entire record?',photoPath:'Own photo – /local/… (optional)',photoHelp:'Place an image in /config/www/ first. Files in this folder are not private.',layout:'Layout',compact:'Compact',large:'Large images',remote:'Show external species photos (Wikimedia)',back:'Back',noMatch:'No species found. Enter a species manually.',careNote:'Guidance only. Check species-specific needs before buying.',ownPhoto:'Own photo'});
@@ -216,7 +258,7 @@
     careInfo(s){
       if(!s)return '';
       const t=this.t,i=this.langIndex;
-      return '<div class="care"><div class="group-title">'+esc(t.care)+'</div><div class="chips">'+[s.level[i],s.reef[i],s.temperament[i]].map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div>'+esc(s.care[i])+'</div><small>'+esc(t.careNote)+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(s.source)+'">'+esc(t.source)+' (OATA)</a></small></div>';
+      return '<div class="care"><div class="group-title">'+esc(t.care)+'</div><div class="chips">'+[s.level[i],s.reef[i],s.temperament[i]].map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div>'+esc(s.care[i])+'</div>'+(s.warning?'<div role="note" style="border-left:3px solid #d9a74f;padding:8px 10px;background:rgba(217,167,79,.10)"><strong>'+esc(s.warning[i])+'</strong></div>':'')+'<small>'+esc(t.careNote)+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(s.source)+'">'+esc(t.source)+' ('+esc(s.sourceName||'OATA')+')</a></small></div>';
     }
     groups(){
       const grouped=new Map();
