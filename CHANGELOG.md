@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 RC2 (not stable)
+- Consistent coral/wave logo, theme-aware accents and responsive styles across all seven cards.
+- Graphical dosing reservoirs, configured water target indicators, refined timeline, compact Overview with icon shortcuts.
+- Existing card types, backend APIs and storage unchanged; update resource cache queries only.
+- JavaScript registration and mocked rendering checked; live HA/mobile acceptance testing pending.
+
 ## 1.0.0 RC1 (not stable)
 - Overview card: livestock, manual water values, tasks, dosing inventory, recent events and optional dashboard links.
 - Optional unified module for fresh installs; coral/wave branding in Overview.
