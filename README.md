@@ -1,6 +1,6 @@
-# SmartReef v0.4.0 — alpha
+# SmartReef v0.5.0 — alpha
 
-Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. No equipment control or water tests yet.
+Local Home Assistant integration for aquarium management. No hardware required. Danish and English. The v0.1.0 integration has been installed with working demo sensors. v0.2.0 collection display has been tested by the project owner. v0.3.0 adds a starter species library, individual edits, status changes and optional local image paths. This update still needs a live HA test. Manual Water Lab is now included. No equipment control or automatic dosing yet.
 
 ## Install manually (test installation)
 
@@ -96,3 +96,18 @@ Photographs retain their original licenses; the SmartReef code is MIT. Updating 
 Expand an animal group and select Photo history & growth on the individual record. Add a dated observation, size in cm, coral head count (corals only), a note and/or a photo from your phone or computer. Compare the first and latest uploaded photos side by side; individual photos can also be opened or deleted. Group records share one history. Existing profile photos and purchases are unchanged. Historical photos are not automatically copied from the old public `/local/` image path.
 
 The browser decodes and re-encodes photos as JPEG (up to 1280 px on the longest side and 350 KB); HEIC decoding depends on browser support, so use JPG/PNG if needed. Photos and observations are stored in a separate private Home Assistant Store per aquarium, included in normal config backups, and accessed through administrator-only WebSocket commands. No public image URL or external upload is created. Image list responses omit image payloads. Alpha limits: 60 photos and 300 observations per aquarium, input file 30 MB. This bounds storage and backup size. Deletion is permanent; older backups may still retain images. Stock species images remain separately controlled by `external_images`. Use administrator access for photo history. A live mobile/browser and Home Assistant test is pending. The existing card resource is updated in place; no additional repository or card is required.
+
+
+## v0.5.0 — Water Lab
+
+Add a second JavaScript module resource: `/smartreef/frontend/smartreef-water-card.js?v=0.5.0`.
+Keep your collection resource (v0.4.0 remains compatible). Add a manual dashboard card:
+
+```yaml
+type: custom:smartreef-water-card
+title: SmartReef Water Lab
+```
+
+Set `aquarium_id` if multiple entries are loaded (visual editor or YAML). Admin access required. Enter any subset of ten measurements in one dated test session. Leave unmeasured values blank; actual zero is stored as zero. Choose the correct unit: dKH, ppm for Ca/Mg/NO3/PO4/total NH3/NH4+/NO2, pH, ppt salinity (not specific gravity), Celsius. Do not mix ion concentrations and N/P reporting. Optional test-kit name and notes are stored. Select a metric tile to see the 7/30/90-day or all-time chart, based on actual measurement timestamps. Latest values are selected per metric. Edit or delete complete test sessions. Set personal min/max targets in the card; all are unset initially, not a universal reef recipe. Green means within your configured target, not safe water or a dosing instruction. Red Sea's [Marine Care kit](https://g1.redseafish.com/reef-care-program/tank-maturation/marine-care-multi-test-kit-maturation/) covers pH, KH, ammonia, nitrate, nitrite; [nutrient management](https://g1.redseafish.com/reef-care-program/algae-management-program/) covers nitrate and phosphate. Use the actual kit instructions and aquarium-specific target plan.
+
+Each aquarium has separate private storage, up to 2000 test sessions, including demo entries. Demo data is not seeded; add test readings yourself. Stored timestamps are UTC, shown in browser local time. No automatic testing, sensor entities, alerts or dosing. Existing collection and growth stores are untouched. Live HA testing pending.

@@ -6,6 +6,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from .collection import demo_records, new_record, edit_record
 from .const import DOMAIN, SIGNAL
 from .growth_ws import GrowthStore
+from .water_ws import WaterStore
 
 class ReefStorage:
     def __init__(self, hass, entry):
@@ -14,6 +15,7 @@ class ReefStorage:
         self.store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
         self.lock = asyncio.Lock()
         self.growth = GrowthStore(hass, entry)
+        self.water = WaterStore(hass, entry)
         self.data = {"records": [], "events": []}
 
     async def async_load(self):

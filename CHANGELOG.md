@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 alpha
+- Standalone Water Lab card with ten manual parameters, dated multi-test sessions, latest per metric, selectable history charts and custom targets.
+- Edit/delete sessions; admin-only authenticated API and separate local storage.
+- Existing collection and growth data unchanged; live HA testing pending.
+
 ## 0.4.0 alpha
 - Individual photo and growth history, direct mobile image selection, dated measurements and coral head counts.
 - First/latest photo comparison and individual photo viewing/deletion.
