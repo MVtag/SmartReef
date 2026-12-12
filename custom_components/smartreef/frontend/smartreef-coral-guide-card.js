@@ -1,4 +1,4 @@
-/* SmartReef Coral Guide Card v1.7.0 — immersive reef planner */
+/* SmartReef Coral Guide Card v1.8.0 — coral thumbnails and anemone */
 (() => {
   const TAG = 'smartreef-coral-guide-card';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
