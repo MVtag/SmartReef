@@ -1,4 +1,4 @@
-/* SmartReef Coral Guide Card v1.3.0 — educational, local catalogue */
+/* SmartReef Coral Guide Card v1.4.0 — educational, local catalogue */
 (() => {
   const TAG = 'smartreef-coral-guide-card';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
