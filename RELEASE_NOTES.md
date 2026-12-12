@@ -1,19 +1,15 @@
-# SmartReef v1.4.0
+# SmartReef v1.5.0
 
 **Your Reef. Your Control.**
 
-The Coral Guide now displays live context from your mapped SmartReef aquarium sensors.
+The Coral Guide now includes a visual aquascape planner alongside the coral care catalogue and mapped sensor context.
 
 ## Highlights
-- Read lamp on/off state and dimming percentage, plus mapped return flow and circulation pump signals from a Live Aquarium & Sump card on the same dashboard view.
-- Optionally map a PAR sensor in Live Aquarium & Sump; the guide compares its reading with each coral's indicative PAR range when you open its care details.
-- Update the live context as Home Assistant entity states change.
-- Keep the existing coral search, Soft/LPS/SPS filters, care notes and placement zones.
-- No new sensor mapping is needed if those entities are already configured in Live Aquarium & Sump.
+- Arrange corals and aquarium decorations in front and top views.
+- Add rocks, an arch, shipwreck, castle and Quidditch decoration.
+- Adjust tank width, depth and height; starts at 75 × 50 × 55 cm for the Aqua Medic Armatus 250.
+- Drag items to change their positions. Layouts are saved in the current browser's local storage.
+- Existing mapped light, flow and optional PAR context remains available in the guide.
 
-Lamp state and return-flow readings do not measure PAR or the water current at each coral position. Use them as live equipment context, alongside the guide's general placement ranges. The guide identifies demo values as demo data.
-
-## Install / update
-Update SmartReef through Marketplace and restart Home Assistant. For the unified loader use `/smartreef/frontend/smartreef-all.js?v=1.4.0`. Add **SmartReef Coral Guide** from the card picker. Put it on the same dashboard view as **Live Aquarium & Sump** to show the already mapped lamp and flow sensors.
-
-See [README](README.md) and the [Danish guide](docs/da.md).
+## Limits
+The planner is a 2D visual layout aid. It does not simulate PAR distribution, flow, coral growth, clearances or 3D geometry. Check the real aquarium and livestock needs before placement. Layouts do not sync across browsers or devices.
