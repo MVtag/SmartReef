@@ -47,7 +47,7 @@ async def async_setup(hass, config):
     register_dosing_commands(hass)
     register_backup_commands(hass)
     # Serve only the packaged card, never local aquarium data.
-    modules = ("smartreef-collection-card.js", "smartreef-water-card.js", "smartreef-logbook-card.js", "smartreef-maintenance-card.js", "smartreef-dosing-card.js", "smartreef-aquarium-card.js", "smartreef-overview-card.js", "smartreef-all.js")
+    modules = ("smartreef-collection-card.js", "smartreef-water-card.js", "smartreef-logbook-card.js", "smartreef-maintenance-card.js", "smartreef-dosing-card.js", "smartreef-aquarium-card.js", "smartreef-overview-card.js", "smartreef-coral-guide-card.js", "smartreef-all.js")
     for module in modules:
         try:
             await hass.http.async_register_static_paths([
