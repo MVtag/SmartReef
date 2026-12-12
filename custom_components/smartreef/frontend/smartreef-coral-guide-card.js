@@ -62,7 +62,6 @@
         high:{x:50,y:57,z:52,kind:'high'}
       };
       if(coral.id==='zoanthid'||coral.id==='toadstool')positions.low.x=76;
-      if(coral.id==='hammer'||coral.id==='torch')positions.mid.x=76;
       return {coral,d,position:positions[d.zone]||positions.mid};
     }
     renderPlanner(t){
