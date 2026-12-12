@@ -15,7 +15,7 @@ Ved eksisterende installation kan du beholde dine syv nuværende separate ressou
 
 ## Live-data i Koralguiden
 
-Koralguiden læser tilknyttede lys- og flowsignaler fra et SmartReef Live Aquarium & Sump-kort på samme dashboard. Hvis du har en PAR-sensor, kan du også tilknytte den dér; guiden sammenligner målingen med hver korals vejledende lysinterval. Status opdateres sammen med Home Assistants sensorer. En tændt lampe eller en returflowmåling fortæller ikke PAR-værdien eller strømmen ved den enkelte koral. En PAR-sammenligning gælder kun dér, hvor sensoren måler; brug placeringszonerne som startpunkter.
+Koralguiden læser tilknyttede lys- og flowsignaler fra et SmartReef Live Aquarium & Sump-kort på samme dashboardvisning. Hvis du har en PAR-sensor, kan du også tilknytte den dér; guiden sammenligner målingen med hver korals vejledende lysinterval. Status opdateres sammen med Home Assistants sensorer. En tændt lampe eller en returflowmåling fortæller ikke PAR-værdien eller strømmen ved den enkelte koral. En PAR-sammenligning gælder kun dér, hvor sensoren måler; brug placeringszonerne som startpunkter.
 
 ## Kortene
 
