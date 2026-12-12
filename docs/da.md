@@ -1,4 +1,4 @@
-# SmartReef 1.5.0 — dansk guide
+# SmartReef 1.6.0 — dansk guide
 
 SmartReef samler dit saltvandsakvariums registreringer i Home Assistant. Overview kan vise og starte brugerdefinerede Home Assistant-handlinger for lys og fodring; direkte hardwarestyring kræver, at en anden integration stiller enhederne til rådighed.
 
@@ -8,14 +8,14 @@ SmartReef samler dit saltvandsakvariums registreringer i Home Assistant. Overvie
 2. Åbn Indstillinger → Markedsplads. Tilføj SmartReef som en integration fra https://github.com/MVtag/SmartReef, eller opdatér din eksisterende installation.
 3. Installér og genstart Home Assistant.
 4. Ved ny installation: Indstillinger → Enheder og tjenester → Tilføj integration → SmartReef. Angiv navn og volumen; vælg demotilstand, hvis du vil afprøve funktionerne uden et akvarium.
-5. Under Indstillinger → Dashboards → Ressourcer tilføjes ét JavaScript-modul: `/smartreef/frontend/smartreef-all.js?v=1.5.0`. Aktivér avanceret tilstand, hvis Ressourcer ikke vises.
+5. Under Indstillinger → Dashboards → Ressourcer tilføjes ét JavaScript-modul: `/smartreef/frontend/smartreef-all.js?v=1.6.0`. Aktivér avanceret tilstand, hvis Ressourcer ikke vises.
 6. Genindlæs browseren/appen, og tilføj kort via kortvælgeren eller YAML.
 
-Ved eksisterende installation kan du beholde dine syv nuværende separate ressourcer og kort. Tilføj `/smartreef/frontend/smartreef-coral-guide-card.js?v=1.5.0` som et JavaScript-modul for at bruge Koralguiden. Skift eventuelt de øvrige korts cacheparameter til `?v=1.5.0`. Brug ikke det samlede modul samtidig med separate ressourcer. Ingen nulstilling eller ændring i dine registreringer er nødvendig.
+Ved eksisterende installation kan du beholde dine syv nuværende separate ressourcer og kort. Tilføj `/smartreef/frontend/smartreef-coral-guide-card.js?v=1.6.0` som et JavaScript-modul for at bruge Koralguiden. Skift eventuelt de øvrige korts cacheparameter til `?v=1.6.0`. Brug ikke det samlede modul samtidig med separate ressourcer. Ingen nulstilling eller ændring i dine registreringer er nødvendig.
 
 ## Visuel planlægning af koralrevet
 
-I Koralguiden kan du åbne **Planlæg tank** og placere koraller, sten, en bue, et skibsvrag, et slot og en quidditch-dekoration i et front- eller topview. Træk elementerne for at flytte dem, og ret tankens bredde, dybde og højde. Planen starter på 75 × 50 × 55 cm, som Aqua Medic Armatus 250. Den gemmes lokalt i den aktuelle browser og synkroniseres ikke til andre enheder. Tegningen er en visuel hjælp; den beregner ikke PAR, flow, vækst eller 3D-plads.
+I Koralguiden kan du åbne **Planlæg tank** og placere koraller, sten, en bue, et skibsvrag, et slot og en quidditch-dekoration i et front- eller topview. Vælg en koral for at få vist et forslag til sandbund, lav sten, mellemste eller øvre stenafsats samt korallens lys-, flow- og PAR-interval. Kortet markerer forslaget i tanken, og **Placer koral** sætter korallen dér; du kan stadig trække den bagefter. En tilknyttet PAR-sensor sammenlignes med korallens interval, men målingen gælder kun dér, hvor sensoren står. Ret også tankens bredde, dybde og højde; startmålet er 75 × 50 × 55 cm til Aqua Medic Armatus 250. Den gemmes lokalt i den aktuelle browser og synkroniseres ikke til andre enheder. Forslaget er en startplacering ud fra korallens vejledende pasning. Lampe- og flowsignaler viser udstyrets status, ikke præcis PAR eller strøm ved hver koral. Kortet beregner ikke PAR/flow mellem målepunkter, vækst eller 3D-plads.
 
 ## Live-data i Koralguiden
 
