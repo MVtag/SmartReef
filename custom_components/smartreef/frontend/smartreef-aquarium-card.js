@@ -30,6 +30,11 @@ function readRole(role,config,hass){
  if(typeof s.state!=='string'||!s.state.trim()||!Number.isFinite(n)||(unit==='%'&&(n<0||n>100)))return {...base,status:'unknown'};
  return {...base,status:'value',value:n,unit};
 }
+function publishCoralContext(context){
+ window.__smartreefCoralContexts=window.__smartreefCoralContexts||{};
+ window.__smartreefCoralContexts[context.id]=context;
+ window.dispatchEvent(new CustomEvent('smartreef-coral-context',{detail:context}));
+}
 function picture(r,t,animate){
  const on=k=>r[k]?.status==='on';
  const flow=on('return_pump')&&animate?'flow':'';
@@ -82,7 +87,7 @@ class Card extends HTMLElement{
  set hass(h){const old=this._hass;this._hass=h;if(!old||old.language!==h.language||ROLES.some(r=>{const id=this._config?.entities?.[r.key];return id&&old.states?.[id]!==h.states?.[id];}))this.render();}
  connectedCallback(){this.render();}
  fmt(v){return new Intl.NumberFormat(this.lang==='da'?'da-DK':'en-GB',{maximumFractionDigits:3}).format(v);}
- render(){if(!this._config)return;const t=this.t,c=this._config,readings=Object.fromEntries(ROLES.map(r=>[r.key,readRole(r,c,this._hass)]));
+ render(){if(!this._config)return;const t=this.t,c=this._config,readings=Object.fromEntries(ROLES.map(r=>[r.key,readRole(r,c,this._hass)]));const contextId='live:'+String(c.title||t.title)+'|'+String(c.model||'');const lightSignal=key=>{const reading=readings[key],state=reading?.id?this._hass?.states?.[reading.id]:null,attrs=state?.attributes||{},percentage=typeof attrs.percentage==='number'?attrs.percentage:typeof attrs.brightness==='number'?Math.round(attrs.brightness/255*100):null;return {status:reading?.status||'notSet',percentage};};publishCoralContext({id:contextId,type:'live',label:String(c.title||t.title),model:String(c.model||''),demo:c.demo_mode===true,light1:lightSignal('light_1'),light2:lightSignal('light_2'),returnFlow:readings.return_flow,returnPump:readings.return_pump,circulation1:readings.circulation_1,circulation2:readings.circulation_2});
  let body='<div class="top"><div class="sr-brand"><svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="17" fill="#208eac"/><path d="M12 43 Q22 37 32 43 T52 43 M12 49 Q22 43 32 49 T52 49 M31 38V19 M31 30L23 22 M31 26L39 16 M39 38V29L45 23 M23 38V32L17 27" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><div><h2>'+esc(c.title||t.title)+'</h2><div class="sub">'+esc(c.model||'')+'</div></div></div><ha-icon icon="mdi:fish"></ha-icon></div><div class="'+(c.demo_mode===true?'demo':'sub')+'">'+esc(c.demo_mode===true?t.demo:t.live)+'</div><div class="scene">'+picture(readings,t,c.animate!==false)+'</div><div class="sub">'+esc(t.legend)+'</div>';
  if(c.demo_mode!==true&&!ROLES.some(r=>c.entities?.[r.key]))body+='<div class="sub">'+esc(t.empty)+'</div>';
  body+='<h3>'+esc(t.metric)+'</h3><div class="grid">';
