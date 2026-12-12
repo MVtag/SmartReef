@@ -58,8 +58,8 @@
       const coral=guide.find(c=>c.id===this.selectedCoral)||guide[0], d=coral.da;
       const sandy=/sand|sandet/i.test(d.where), positions={
         low:sandy?{x:78,y:87,z:52,kind:'sand'}:{x:24,y:73,z:52,kind:'low'},
-        mid:{x:50,y:59,z:52,kind:'mid'},
-        high:{x:50,y:54,z:52,kind:'high'}
+        mid:{x:50,y:62,z:52,kind:'mid'},
+        high:{x:50,y:57,z:52,kind:'high'}
       };
       if(coral.id==='zoanthid'||coral.id==='toadstool')positions.low.x=76;
       if(coral.id==='hammer'||coral.id==='torch')positions.mid.x=76;
