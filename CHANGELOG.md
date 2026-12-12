@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 — coral thumbnails and sea anemone
+- Add a small species illustration to each Coral Guide list entry and an anemone filter.
+- Add bubble-tip sea anemone (*Entacmaea quadricolor*) guidance, including a rock crevice, its mobility and pump-intake precautions.
+- Do not assign a fixed PAR range to the anemone; compare sensor readings only as measurements at the sensor's current location.
+
+
 ## 1.7.0 — lifelike reef planner
 - Refresh the Coral Guide tank artwork with shaded live-rock, sand texture, water light rays and a gently swimming fish.
 - Draw each coral species with a distinct colony shape in front and top views.
