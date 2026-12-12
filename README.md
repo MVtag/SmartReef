@@ -6,7 +6,7 @@
 
 SmartReef is a local Home Assistant custom integration for saltwater aquarium records, water testing and equipment observation. Danish and English interface, responsive cards, light/dark themes, one repository. No aquarium hardware is required to try the demo.
 
-**Version 1.0.0 — release preparation.** See [release notes](RELEASE_NOTES.md) for the final publication checklist and limitations.
+**Version 1.1.0.** Adds optional, user-mapped lighting status and control actions to the Overview card. See [release notes](RELEASE_NOTES.md) for setup details and limitations.
 
 [Dansk installationsvejledning](docs/da.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/MVtag/SmartReef/issues)
 
@@ -28,14 +28,14 @@ SmartReef is a local Home Assistant custom integration for saltwater aquarium re
 2. Open Settings → Marketplace (Danish: Indstillinger → Markedsplads). Add the custom repository `https://github.com/MVtag/SmartReef` as an integration, or update your existing SmartReef installation.
 3. Install SmartReef and restart Home Assistant. For a first installation, add SmartReef from Settings → Devices & services → Add integration. Set a name and volumes; choose demo mode for testing only.
 4. For a fresh dashboard, go to Settings → Dashboards → Resources (enable advanced mode if necessary). Add a single **JavaScript module**:
-   `/smartreef/frontend/smartreef-all.js?v=1.0.0`
+   `/smartreef/frontend/smartreef-all.js?v=1.1.0`
 5. Reload the browser/app, then add cards using the picker or YAML below. Do not combine the unified module with individual module resources.
 
 The existing repository metadata declares HA 2025.1.0 as a minimum, but that is not a tested compatibility guarantee. The owner's Marketplace workflow was tested on their 2026 installation. Custom-repository installation does not imply official Marketplace listing.
 
 ### Update an existing installation
 
-Keep the existing config entry, dashboard cards and data. For the unified loader change its query to `?v=1.0.0`. For individual modules retain the existing seven paths; if refreshing caches change their query to `?v=1.0.0`. No new cards or backend data migration. The final code update changes only Collection service authorization, documentation, logo asset and version/loader metadata. Restart Home Assistant and confirm an administrator can use Collection and Overview; a non-admin direct call to the four Collection actions must be rejected. Do not publish the final release until these checks pass.
+Keep the existing config entry, dashboard cards and data. For the unified loader change its query to `?v=1.1.0`. For individual modules retain the existing seven paths; if refreshing caches change their query to `?v=1.1.0`. No new backend data migration. Overview controls are optional and must be mapped to entities exposed by your Home Assistant integrations; SmartReef does not communicate directly with ReefBeat or Aqua Medic. Restart Home Assistant after updating. Existing dashboards work without adding control mappings.
 
 Manual alternative: copy `custom_components/smartreef` to `/config/custom_components/smartreef`, restart, and follow steps 3–5.
 
@@ -100,7 +100,7 @@ Demo reset requires a matching fresh export hash and explicit RESET DEMO confirm
 
 ## Verification
 
-The owner verified the RC versions in HA: desktop/iPhone Overview, themes, records after restart, maintenance completion, dose decrement, photo upload/export, demo reset and RC5 checksum. The final administrator-service change still needs live smoke testing. Non-demo reminders, physical device mappings, multiple aquariums and recovery under failure remain unverified. No official Marketplace listing is claimed.
+The owner verified v1.0.0 administrator and non-administrator Collection access. The new Overview controls were not live-tested with aquarium equipment; map and verify each Home Assistant action before relying on it. Non-demo reminders, multiple aquariums and recovery under failure remain unverified. No official Marketplace listing is claimed.
 
 Standalone export regressions: `python -m unittest discover -s tests -p test_backup_format.py -v` (Node.js needed for JS transport). Other unit tests are in tests; full HA tests need an appropriate HA environment.
 
