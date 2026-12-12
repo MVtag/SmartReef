@@ -1,13 +1,12 @@
-# SmartReef v1.7.0
+# SmartReef v1.8.0
 
 **Your Reef. Your Control.**
 
-The Coral Guide planner now looks more like an aquarium reef while preserving the placement suggestions from v1.6.0.
-
 ## Highlights
-- Add shaded, textured rock forms, a sandy bottom, soft light rays and a gently swimming fish.
-- Show distinct artwork for each coral in the catalogue, including mushroom, zoanthid, leather, Duncan, Euphyllia, Montipora and Birdsnest shapes.
-- Keep the species-based placement ring, front/top views, draggable objects and saved layout.
-- Ambient movement respects the device's reduced-motion preference.
+- Every Coral Guide list entry now has a small, species-specific illustration.
+- Add the bubble-tip sea anemone (*Entacmaea quadricolor*) as its own filterable entry.
+- Its profile recommends a stable rock crevice, explains that it can move and sting neighboring corals, and calls out pump-intake protection.
+- No numeric PAR range is presented for the anemone. If a PAR sensor is mapped, show its reading at the sensor's current location without treating it as a tank-wide value.
+- Use the unified Home Assistant resource `/smartreef/frontend/smartreef-all.js?v=1.8.0`.
 
-The drawing remains a visual planning aid; it does not calculate PAR, flow or 3D clearances.
+Thumbnails are local SVG illustrations; no extra image service is needed. Anemone care references are linked in the guide.
