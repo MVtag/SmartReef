@@ -1,3 +1,5 @@
+# Changelog
+
 ## 1.4.0 — coral guide live context
 - Coral Guide reads mapped light and flow signals from Live Aquarium & Sump cards on the same dashboard.
 - Show current lamp state/dimming and return/circulation sensor values; update on Home Assistant state changes.
