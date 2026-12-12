@@ -6,7 +6,7 @@
 
 SmartReef is a local Home Assistant custom integration for saltwater aquarium records, water testing and equipment observation. Danish and English interface, responsive cards, light/dark themes, one repository. No aquarium hardware is required to try the demo.
 
-**Version 1.6.0.** Adds live light and flow context and a visual tank planner to the Coral Guide. See [release notes](RELEASE_NOTES.md) for setup details and limitations.
+**Version 1.7.0.** Adds live light and flow context and a visual tank planner to the Coral Guide. See [release notes](RELEASE_NOTES.md) for setup details and limitations.
 
 [Dansk installationsvejledning](docs/da.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/MVtag/SmartReef/issues)
 
@@ -29,7 +29,7 @@ SmartReef is a local Home Assistant custom integration for saltwater aquarium re
 2. Open Settings → Marketplace (Danish: Indstillinger → Markedsplads). Add the custom repository `https://github.com/MVtag/SmartReef` as an integration, or update your existing SmartReef installation.
 3. Install SmartReef and restart Home Assistant. For a first installation, add SmartReef from Settings → Devices & services → Add integration. Set a name and volumes; choose demo mode for testing only.
 4. For a fresh dashboard, go to Settings → Dashboards → Resources (enable advanced mode if necessary). Add a single **JavaScript module**:
-   `/smartreef/frontend/smartreef-all.js?v=1.6.0`
+   `/smartreef/frontend/smartreef-all.js?v=1.7.0`
 5. Reload the browser/app, then add cards using the picker or YAML below. Do not combine the unified module with individual module resources.
 
 The existing repository metadata declares HA 2025.1.0 as a minimum, but that is not a tested compatibility guarantee. The owner's Marketplace workflow was tested on their 2026 installation. Custom-repository installation does not imply official Marketplace listing.
@@ -40,11 +40,11 @@ The Coral Guide reads mapped lamp state/dimming and return/circulation flow sens
 
 ### Coral aquascape planner
 
-Open the **Plan tank** view in the Coral Guide to arrange rocks, a cave arch, shipwreck, castle, Quidditch decoration and catalogued corals. Switch between front and top views and adjust the tank dimensions; the initial plan is 75 × 50 × 55 cm, matching the Aqua Medic Armatus 250. Select a coral to see its recommended sandbed or rock ledge, suggested PAR range, care notes and an on-tank position marker. Use **Place coral** to add it at the suggested point, then drag if needed. If a PAR sensor is mapped, the guide compares its current reading with the selected coral's range and clearly marks that the reading applies only at the sensor. Lamp state and flow mappings remain equipment context, not a tank-wide coral-level map. Drag decorations to arrange them. The layout is saved in the current browser's local storage and does not sync to another device. This is a visual planning aid, not a PAR or flow simulation.
+Open the **Plan tank** view in the Coral Guide to arrange rocks, a cave arch, shipwreck, castle, Quidditch decoration and catalogued corals. Switch between front and top views and adjust the tank dimensions; the initial plan is 75 × 50 × 55 cm, matching the Aqua Medic Armatus 250. Select a coral to see its recommended sandbed or rock ledge, suggested PAR range, care notes and an on-tank position marker. Use **Place coral** to add it at the suggested point, then drag if needed. If a PAR sensor is mapped, the guide compares its current reading with the selected coral's range and clearly marks that the reading applies only at the sensor. Lamp state and flow mappings remain equipment context, not a tank-wide coral-level map. Drag decorations to arrange them. The layout is saved in the current browser's local storage and does not sync to another device. The illustrated reef is a visual planning aid, not a PAR or flow simulation.
 
 ### Update an existing installation
 
-Keep the existing config entry, dashboard cards and data. For the unified loader change its query to `?v=1.6.0`. For individual modules retain your existing paths and add `/smartreef/frontend/smartreef-coral-guide-card.js?v=1.6.0` as a JavaScript module to use the new card. If refreshing caches, change existing card queries to `?v=1.6.0`. No new backend data migration. Overview controls are optional and must be mapped to entities exposed by Home Assistant integrations. The wave-program selector uses a mapped `select.*` entity and only shows the options provided by that entity. SmartReef does not communicate directly with ReefBeat or Aqua Medic. Restart Home Assistant after updating. Existing dashboards work without adding control mappings.
+Keep the existing config entry, dashboard cards and data. For the unified loader change its query to `?v=1.7.0`. For individual modules retain your existing paths and add `/smartreef/frontend/smartreef-coral-guide-card.js?v=1.7.0` as a JavaScript module to use the new card. If refreshing caches, change existing card queries to `?v=1.7.0`. No new backend data migration. Overview controls are optional and must be mapped to entities exposed by Home Assistant integrations. The wave-program selector uses a mapped `select.*` entity and only shows the options provided by that entity. SmartReef does not communicate directly with ReefBeat or Aqua Medic. Restart Home Assistant after updating. Existing dashboards work without adding control mappings.
 
 Manual alternative: copy `custom_components/smartreef` to `/config/custom_components/smartreef`, restart, and follow steps 3–5.
 
