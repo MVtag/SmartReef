@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 — coral aquascape planner
+- Add a Coral Guide tank-planning view with front and top views, editable dimensions and draggable coral, rock and decoration markers.
+- Save each browser's visual layout locally; no backend data migration or PAR/flow simulation.
+
+
 ## 1.4.0 — coral guide live context
 - Coral Guide reads mapped light and flow signals from Live Aquarium & Sump cards on the same dashboard.
 - Show current lamp state/dimming and return/circulation sensor values; update on Home Assistant state changes.
