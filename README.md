@@ -6,16 +6,17 @@
 
 SmartReef is a local Home Assistant custom integration for saltwater aquarium records, water testing and equipment observation. Danish and English interface, responsive cards, light/dark themes, one repository. No aquarium hardware is required to try the demo.
 
-**Version 1.2.0.** Adds an optional selector for wave programs exposed by Home Assistant. See [release notes](RELEASE_NOTES.md) for setup details and limitations.
+**Version 1.3.0.** Adds a bilingual coral guide with placement and care notes. See [release notes](RELEASE_NOTES.md) for setup details and limitations.
 
 [Dansk installationsvejledning](docs/da.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/MVtag/SmartReef/issues)
 
-## Seven cards
+## Eight cards
 
 | Card | Features | YAML type |
 | --- | --- | --- |
 | Overview | Summary, recent events, shortcuts, export | `custom:smartreef-overview-card` |
 | My Reef Collection | Purchases, species library, individual photo history | `custom:smartreef-collection-card` |
+| Coral Guide | Coral species, difficulty, light, flow, placement and care notes | `custom:smartreef-coral-guide-card` |
 | Water Lab | Ten manual water parameters, charts, targets | `custom:smartreef-water-card` |
 | Logbook | Notes and projected source events | `custom:smartreef-logbook-card` |
 | Maintenance | Recurring tasks, completion history, reminders | `custom:smartreef-maintenance-card` |
@@ -28,14 +29,14 @@ SmartReef is a local Home Assistant custom integration for saltwater aquarium re
 2. Open Settings → Marketplace (Danish: Indstillinger → Markedsplads). Add the custom repository `https://github.com/MVtag/SmartReef` as an integration, or update your existing SmartReef installation.
 3. Install SmartReef and restart Home Assistant. For a first installation, add SmartReef from Settings → Devices & services → Add integration. Set a name and volumes; choose demo mode for testing only.
 4. For a fresh dashboard, go to Settings → Dashboards → Resources (enable advanced mode if necessary). Add a single **JavaScript module**:
-   `/smartreef/frontend/smartreef-all.js?v=1.2.0`
+   `/smartreef/frontend/smartreef-all.js?v=1.3.0`
 5. Reload the browser/app, then add cards using the picker or YAML below. Do not combine the unified module with individual module resources.
 
 The existing repository metadata declares HA 2025.1.0 as a minimum, but that is not a tested compatibility guarantee. The owner's Marketplace workflow was tested on their 2026 installation. Custom-repository installation does not imply official Marketplace listing.
 
 ### Update an existing installation
 
-Keep the existing config entry, dashboard cards and data. For the unified loader change its query to `?v=1.2.0`. For individual modules retain the existing seven paths; if refreshing caches change their query to `?v=1.2.0`. No new backend data migration. Overview controls are optional and must be mapped to entities exposed by Home Assistant integrations. The wave-program selector uses a mapped `select.*` entity and only shows the options provided by that entity. SmartReef does not communicate directly with ReefBeat or Aqua Medic. Restart Home Assistant after updating. Existing dashboards work without adding control mappings.
+Keep the existing config entry, dashboard cards and data. For the unified loader change its query to `?v=1.3.0`. For individual modules retain your existing paths and add `/smartreef/frontend/smartreef-coral-guide-card.js?v=1.3.0` as a JavaScript module to use the new card. If refreshing caches, change existing card queries to `?v=1.3.0`. No new backend data migration. Overview controls are optional and must be mapped to entities exposed by Home Assistant integrations. The wave-program selector uses a mapped `select.*` entity and only shows the options provided by that entity. SmartReef does not communicate directly with ReefBeat or Aqua Medic. Restart Home Assistant after updating. Existing dashboards work without adding control mappings.
 
 Manual alternative: copy `custom_components/smartreef` to `/config/custom_components/smartreef`, restart, and follow steps 3–5.
 

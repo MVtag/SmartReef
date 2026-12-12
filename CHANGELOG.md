@@ -1,4 +1,7 @@
-# Changelog
+## 1.3.0 — coral guide
+- Add a bilingual Coral Guide card with search and soft/LPS/SPS filters.
+- Show beginner difficulty, indicative light and flow, suggested reef zone, placement advice and species references.
+- Register the card as a separate resource and in the unified loader. No backend or aquarium data changes.
 
 ## 1.2.0 — wave program selector
 - Overview can optionally display a mapped Home Assistant `select` entity's current wave program and its available options.
