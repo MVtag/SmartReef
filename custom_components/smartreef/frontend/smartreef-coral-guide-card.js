@@ -1,4 +1,4 @@
-/* SmartReef Coral Guide Card v1.5.0 — local catalogue and aquascape planner */
+/* SmartReef Coral Guide Card v1.6.0 — coral placement recommendations */
 (() => {
   const TAG = 'smartreef-coral-guide-card';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
