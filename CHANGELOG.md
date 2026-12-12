@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — wave program selector
+- Overview can optionally display a mapped Home Assistant `select` entity's current wave program and its available options.
+- Selecting a program calls Home Assistant `select.select_option`; pump-specific choices are provided by the installed integration.
+- Existing dashboards and records remain compatible; no data migration.
+- Not live-tested with physical aquarium equipment.
+
 ## 1.1.0 — aquarium controls
 - Overview adds optional light toggle and light-program status display using mapped Home Assistant entities.
 - Select ReefWave 25 or SmartDrift 3.1 as the configured wave pump and map feeding actions to Home Assistant scripts or button entities.

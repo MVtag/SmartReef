@@ -1,25 +1,23 @@
-# SmartReef v1.1.0
+# SmartReef v1.2.0
 
 **Your Reef. Your Control.**
 
-SmartReef v1.1.0 adds optional aquarium controls to the Overview card while preserving the seven-card record-keeping integration.
+SmartReef v1.2.0 adds an optional wave-program selector to the Overview card.
 
 ## Highlights
-- Overview: livestock summary, water readings, maintenance, dosing inventory, recent events and optional view shortcuts.
+- Overview: livestock, costs, manual water tests, maintenance, dosing inventory, recent events and optional view shortcuts.
 - Optional light toggle and light-program status from mapped Home Assistant entities.
-- Choose ReefWave 25 or SmartDrift 3.1 in the card editor and map one or more feed actions to Home Assistant scripts, buttons, or input_buttons.
-- My Reef Collection, Water Lab, Logbook, Maintenance, Dosing Station and Live Aquarium & Sump remain available as before.
-- Existing dashboards and records need no migration; the controls remain hidden until configured.
+- Select Red Sea ReefWave 25 or Aqua Medic SmartDrift 3.1 as the wave-pump model and map feed actions to Home Assistant scripts or button entities.
+- Optional wave-program selector reads the current option and available choices from a mapped Home Assistant `select.*` entity.
+- The other six SmartReef cards remain available as before. Existing dashboards and aquarium records need no migration.
 
-## Configure the controls
-Edit the SmartReef Overview card and fill in the optional control entity fields. The light toggle expects a `light.*` entity. The light-program status can use an entity state or one of its attributes. Feed actions expect Home Assistant `script.*`, `button.*` or `input_button.*` entities. The configured script or button must implement the desired pump/feed behavior.
+## Configure wave programs
+Edit the SmartReef Overview card and map **Wave program entity (select)** to the pump's `select.*` entity in Home Assistant. The selector displays the entity's available options and writes your selection through Home Assistant's `select.select_option` service. If the pump integration does not expose a `select` entity for wave programs, this control cannot operate that pump's programs.
 
-SmartReef does not directly control ReefBeat or Aqua Medic devices. Whether a ReefBeat Feed Mode can be started from Home Assistant depends on the integration and entities available in that installation. SmartDrift's native Feed Mode has its own 10-minute behavior. Confirm each mapped action in Home Assistant before using it with livestock.
+SmartReef does not communicate directly with ReefBeat or Aqua Medic. Feed actions and pump controls depend on the entities exposed by your Home Assistant integrations and scripts. Verify each mapped action before using it with aquarium livestock.
 
 ## Install / update
-Back up Home Assistant, update the existing SmartReef custom repository through Marketplace and restart Home Assistant. Existing installations may keep individual resources; update the cache query to `?v=1.1.0`. For the unified loader use `/smartreef/frontend/smartreef-all.js?v=1.1.0`. See [README](README.md) and the [Danish guide](docs/da.md).
+Back up Home Assistant, update SmartReef through Marketplace and restart Home Assistant. For the unified loader use `/smartreef/frontend/smartreef-all.js?v=1.2.0`. Existing installations with individual resources may retain their paths and update cache queries to `?v=1.2.0`. See [README](README.md) and the [Danish guide](docs/da.md).
 
 ## Validation and limitations
-The v1.0.0 administrator/non-administrator Collection access test was confirmed by the project owner. The new Overview controls have not been tested with physical aquarium equipment or every third-party integration. Verify mapped entities and actions before relying on them. Multi-aquarium isolation, non-demo reminders and recovery after write failures are not fully acceptance-tested. SmartReef does not calculate corrective doses or import JSON backups. Full Home Assistant backups remain the supported recovery method. The demo reset is not crash-atomic across stores. Species images may be loaded from Wikimedia and are separately licensed.
-
-No official common Marketplace catalog listing is claimed; custom repository installation is the tested path.
+The v1.0.0 administrator/non-administrator Collection access test was confirmed by the project owner. The new Overview controls and wave-program selector have not been tested with physical aquarium equipment or every third-party integration. Multi-aquarium isolation, non-demo reminders and recovery after write failures are not fully acceptance-tested. SmartReef does not calculate corrective doses or import JSON backups. Full Home Assistant backups remain the supported recovery method. The demo reset is not crash-atomic across stores. No official common Marketplace catalog listing is claimed.

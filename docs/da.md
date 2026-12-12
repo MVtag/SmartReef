@@ -1,4 +1,4 @@
-# SmartReef 1.1.0 — dansk guide
+# SmartReef 1.2.0 — dansk guide
 
 SmartReef samler dit saltvandsakvariums registreringer i Home Assistant. Overview kan vise og starte brugerdefinerede Home Assistant-handlinger for lys og fodring; direkte hardwarestyring kræver, at en anden integration stiller enhederne til rådighed.
 
@@ -8,10 +8,10 @@ SmartReef samler dit saltvandsakvariums registreringer i Home Assistant. Overvie
 2. Åbn Indstillinger → Markedsplads. Tilføj SmartReef som en integration fra https://github.com/MVtag/SmartReef, eller opdatér din eksisterende installation.
 3. Installér og genstart Home Assistant.
 4. Ved ny installation: Indstillinger → Enheder og tjenester → Tilføj integration → SmartReef. Angiv navn og volumen; vælg demotilstand, hvis du vil afprøve funktionerne uden et akvarium.
-5. Under Indstillinger → Dashboards → Ressourcer tilføjes ét JavaScript-modul: `/smartreef/frontend/smartreef-all.js?v=1.1.0`. Aktivér avanceret tilstand, hvis Ressourcer ikke vises.
+5. Under Indstillinger → Dashboards → Ressourcer tilføjes ét JavaScript-modul: `/smartreef/frontend/smartreef-all.js?v=1.2.0`. Aktivér avanceret tilstand, hvis Ressourcer ikke vises.
 6. Genindlæs browseren/appen, og tilføj kort via kortvælgeren eller YAML.
 
-Ved eksisterende installation kan du beholde alle syv separate ressourcer og dine kort. Skift eventuelt deres cacheparameter til `?v=1.1.0`. Brug ikke det samlede modul samtidig med de separate ressourcer. Ingen nulstilling eller ændring i dine registreringer er nødvendig.
+Ved eksisterende installation kan du beholde alle syv separate ressourcer og dine kort. Skift eventuelt deres cacheparameter til `?v=1.2.0`. Brug ikke det samlede modul samtidig med de separate ressourcer. Ingen nulstilling eller ændring i dine registreringer er nødvendig.
 
 ## Kortene
 
@@ -33,7 +33,7 @@ title: SmartReef Overview
 De øvrige YAML-typer fremgår af [README](../README.md). Brug samme aquarium_id i datakortene ved flere akvarier. Genveje skal pege på dine faktiske dashboardfaner.
 
 ### Valgfri styring i Overview
-I kortets visuelle editor kan du vælge bølgepumpemodel, knytte en `light.*`-entitet til lysknappen og angive en entitet/attribut til lysprogrammets status. Fodringshandlinger knyttes til `script.*`, `button.*` eller `input_button.*`-entiteter. Opret først handlingerne i Home Assistant og kontrollér dem dér; SmartReef antager ikke, at ReefBeat-Quick Actions automatisk er tilgængelige.
+I kortets visuelle editor kan du vælge bølgepumpemodel, knytte en `light.*`-entitet til lysknappen og angive en entitet/attribut til lysprogrammets status. Fodringshandlinger knyttes til `script.*`, `button.*` eller `input_button.*`-entiteter. For bølgeprogrammer knyttes `Bølgeprogram-entitet (select)` til pumpens `select.*`-entitet. Kortet viser de muligheder, integrationen leverer, og vælger via Home Assistants `select.select_option`. Hvis integrationen ikke eksponerer en `select` for programmer, kan kortet ikke vælge dem. SmartReef antager ikke, at ReefBeat-Quick Actions automatisk er tilgængelige.
 
 ## Før du bruger rigtige data
 
@@ -47,6 +47,6 @@ Nulstil demo er kun for administratorer og demoakvarier. Tag fuld backup, ekspor
 
 ## Teststatus
 
-Ejeren bekræftede i v1.0.0, at administratoradgang og afvisning af almindelige brugere virker for Collection. De nye styringsknapper i v1.1.0 er ikke live-testet med fysisk udstyr. Kontrollér entiteter og handlinger i Home Assistant, før du bruger dem på akvariet. Flere akvarier, påmindelser uden for demo og fejl under gendannelse er ikke fuldt verificeret. SmartReef er ikke et sikkerhedssystem.
+Ejeren bekræftede i v1.0.0, at administratoradgang og afvisning af almindelige brugere virker for Collection. Styringsknapperne og bølgeprogramvælgeren i v1.1/v1.2 er ikke live-testet med fysisk udstyr. Kontrollér entiteter og handlinger i Home Assistant, før du bruger dem på akvariet. Flere akvarier, påmindelser uden for demo og fejl under gendannelse er ikke fuldt verificeret. SmartReef er ikke et sikkerhedssystem.
 
 Se [udgivelsesnoter](../RELEASE_NOTES.md).
