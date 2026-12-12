@@ -1,25 +1,18 @@
-# SmartReef v1.3.0
+# SmartReef v1.4.0
 
 **Your Reef. Your Control.**
 
-SmartReef v1.3.0 adds a Coral Guide card for browsing common reef corals and their care needs.
+The Coral Guide now displays live context from your mapped SmartReef aquarium sensors.
 
 ## Highlights
-- New bilingual Coral Guide with search and Soft, LPS and SPS filters.
-- Each entry shows a suggested placement, difficulty, indicative light and flow, practical notes and a further-reading link.
-- The guide provides general starting points; actual placement depends on the aquarium's lamp, water movement and aquascape.
-- All existing cards and aquarium records remain compatible. No data migration is needed.
+- Read lamp on/off state and dimming percentage, plus mapped return flow and circulation pump signals from a Live Aquarium & Sump card on the same dashboard.
+- Update the live context as Home Assistant entity states change.
+- Keep the existing coral search, Soft/LPS/SPS filters, care notes and placement zones.
+- No new sensor mapping is needed if those entities are already configured in Live Aquarium & Sump.
+
+Lamp state and return-flow readings do not measure PAR or the water current at each coral position. Use them as live equipment context, alongside the guide's general placement ranges. The guide identifies demo values as demo data.
 
 ## Install / update
-Back up Home Assistant, update SmartReef through Marketplace and restart Home Assistant. For the unified loader use `/smartreef/frontend/smartreef-all.js?v=1.3.0`. Existing installations with individual resources may retain their paths and update cache queries to `?v=1.3.0`. Add **SmartReef Coral Guide** from the card picker or use:
-
-```yaml
-type: custom:smartreef-coral-guide-card
-title: Koralguiden
-language: da
-```
+Update SmartReef through Marketplace and restart Home Assistant. For the unified loader use `/smartreef/frontend/smartreef-all.js?v=1.4.0`. Add **SmartReef Coral Guide** from the card picker. Put it on the same dashboard as **Live Aquarium & Sump** to show the already mapped lamp and flow sensors.
 
 See [README](README.md) and the [Danish guide](docs/da.md).
-
-## Limitations
-Light values are approximate care-guide ranges, not measured PAR at a user's coral location. The guide does not know the user's aquarium equipment or stored collection. Check the coral's actual identity and supplier guidance before purchase or placement.
