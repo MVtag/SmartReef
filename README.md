@@ -36,7 +36,7 @@ The existing repository metadata declares HA 2025.1.0 as a minimum, but that is 
 
 ### Live coral-guide sensor context
 
-The Coral Guide reads mapped lamp state/dimming and return/circulation flow sensors from a SmartReef Live Aquarium & Sump card on the same dashboard. It updates as Home Assistant entity states change. A lamp state and return-flow reading do not measure PAR or current at an individual coral location. A PAR comparison applies only at the sensor's measurement position; use readings as live context alongside the guide's suggested starting zones.
+The Coral Guide reads mapped lamp state/dimming and return/circulation flow sensors from a SmartReef Live Aquarium & Sump card on the same dashboard. If a PAR sensor is available, map it there too; the guide compares its reading with each coral's suggested range. Values update as Home Assistant entities change. Lamp state and return flow do not measure PAR or current at every coral location. A PAR comparison applies only where the sensor is measuring; use it alongside the guide's suggested starting zones.
 
 ### Update an existing installation
 
