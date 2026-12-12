@@ -1,25 +1,25 @@
-# SmartReef v1.0.0
+# SmartReef v1.1.0
 
 **Your Reef. Your Control.**
 
-The first planned public release of SmartReef brings seven dashboard cards and local aquarium record management together in one Home Assistant integration.
+SmartReef v1.1.0 adds optional aquarium controls to the Overview card while preserving the seven-card record-keeping integration.
 
 ## Highlights
-- Overview: livestock, costs, manual water tests, maintenance, reservoir inventory, recent events and optional view shortcuts.
-- My Reef Collection: separate purchases, species grouping, starter species library and individual photo/growth history.
-- Water Lab: ten manual measurement parameters, history charts and custom targets.
-- Logbook: manual notes and automatic records from the source cards.
-- Maintenance: recurring tasks, completion history and optional persistent Home Assistant notifications.
-- Dosing Station: four manual inventory channels, dose/refill history and remaining-day estimates.
-- Live Aquarium & Sump: read-only schematic and optional Home Assistant entity mappings.
-- Administrator JSON export (including uploaded growth photos), SHA-256 integrity check and demo-only reset.
-- Responsive layout, Danish/English UI, light/dark themes, single optional JavaScript module.
-- Collection actions now use Home Assistant's administrator service registration, consistent with the detailed WebSocket APIs.
+- Overview: livestock summary, water readings, maintenance, dosing inventory, recent events and optional view shortcuts.
+- Optional light toggle and light-program status from mapped Home Assistant entities.
+- Choose ReefWave 25 or SmartDrift 3.1 in the card editor and map one or more feed actions to Home Assistant scripts, buttons, or input_buttons.
+- My Reef Collection, Water Lab, Logbook, Maintenance, Dosing Station and Live Aquarium & Sump remain available as before.
+- Existing dashboards and records need no migration; the controls remain hidden until configured.
+
+## Configure the controls
+Edit the SmartReef Overview card and fill in the optional control entity fields. The light toggle expects a `light.*` entity. The light-program status can use an entity state or one of its attributes. Feed actions expect Home Assistant `script.*`, `button.*` or `input_button.*` entities. The configured script or button must implement the desired pump/feed behavior.
+
+SmartReef does not directly control ReefBeat or Aqua Medic devices. Whether a ReefBeat Feed Mode can be started from Home Assistant depends on the integration and entities available in that installation. SmartDrift's native Feed Mode has its own 10-minute behavior. Confirm each mapped action in Home Assistant before using it with livestock.
 
 ## Install / update
-Use the existing SmartReef repository in Marketplace (Markedsplads), back up HA, install the version and restart. Existing installations may retain their working individual resources; for the unified loader use `/smartreef/frontend/smartreef-all.js?v=1.0.0`. No new store or data migration. See [README](README.md) and [Danish guide](docs/da.md).
+Back up Home Assistant, update the existing SmartReef custom repository through Marketplace and restart Home Assistant. Existing installations may keep individual resources; update the cache query to `?v=1.1.0`. For the unified loader use `/smartreef/frontend/smartreef-all.js?v=1.1.0`. See [README](README.md) and the [Danish guide](docs/da.md).
 
 ## Validation and limitations
-The RC series was tested by the project owner on desktop and iPhone, including manual records, restart persistence, maintenance, dose recording, photo export, demo reset and RC5 checksum verification. The final administrator-registration change requires a live administrator/non-administrator smoke test before publication. Multi-aquarium isolation, non-demo reminders, recovery after injected write failures and physical equipment have not undergone full acceptance testing. SmartReef does not control hardware, calculate corrective doses or offer JSON import. Full HA backups remain the supported recovery method. The demo reset is not crash-atomic across stores. Species images may be loaded from Wikimedia and are separately licensed.
+The v1.0.0 administrator/non-administrator Collection access test was confirmed by the project owner. The new Overview controls have not been tested with physical aquarium equipment or every third-party integration. Verify mapped entities and actions before relying on them. Multi-aquarium isolation, non-demo reminders and recovery after write failures are not fully acceptance-tested. SmartReef does not calculate corrective doses or import JSON backups. Full Home Assistant backups remain the supported recovery method. The demo reset is not crash-atomic across stores. Species images may be loaded from Wikimedia and are separately licensed.
 
-Publish the release only after the final permission smoke test. Do not claim official Marketplace listing: custom repository installation is the tested path.
+No official common Marketplace catalog listing is claimed; custom repository installation is the tested path.

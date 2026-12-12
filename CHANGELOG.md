@@ -1,10 +1,16 @@
 # Changelog
 
-## 1.0.0 — release preparation
-- Overview highlights total active livestock in a small aquarium scene with a slow swimming fish; respects reduced-motion preferences.
-- Final packaging of all seven cards; consistent administrator registration for Collection actions.
-- Current English README, Danish guide, existing logo as SVG and release notes; no data migration or equipment control.
-- RC5 real export checksum verified. Final live permission smoke test and GitHub release publication pending.
+## 1.1.0 — aquarium controls
+- Overview adds optional light toggle and light-program status display using mapped Home Assistant entities.
+- Select ReefWave 25 or SmartDrift 3.1 as the configured wave pump and map feeding actions to Home Assistant scripts or button entities.
+- All controls are optional; existing dashboards and aquarium data need no migration.
+- Hardware control depends on the installed Home Assistant integration and user-created actions; not live-tested against physical equipment.
+
+## 1.0.0 — stable release
+- First public release of all seven SmartReef cards and local aquarium record management.
+- Overview shows active livestock count and a reduced-motion-aware swimming fish animation.
+- Administrator JSON export with SHA-256 integrity check and demo-only reset.
+- Danish and English interface, responsive layouts, and light/dark themes.
 
 ## 1.0.0 RC5 (not stable)
 - Preserve server-serialized JSON text through the browser download to prevent numeric representation checksum drift.
