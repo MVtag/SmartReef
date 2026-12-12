@@ -11,7 +11,7 @@ SmartReef samler dit saltvandsakvariums registreringer i Home Assistant. Overvie
 5. Under Indstillinger → Dashboards → Ressourcer tilføjes ét JavaScript-modul: `/smartreef/frontend/smartreef-all.js?v=1.3.0`. Aktivér avanceret tilstand, hvis Ressourcer ikke vises.
 6. Genindlæs browseren/appen, og tilføj kort via kortvælgeren eller YAML.
 
-Ved eksisterende installation kan du beholde alle otte separate ressourcer og dine kort. Skift eventuelt deres cacheparameter til `?v=1.3.0`. Brug ikke det samlede modul samtidig med de separate ressourcer. Ingen nulstilling eller ændring i dine registreringer er nødvendig.
+Ved eksisterende installation kan du beholde dine syv nuværende separate ressourcer og kort. Tilføj `/smartreef/frontend/smartreef-coral-guide-card.js?v=1.3.0` som et JavaScript-modul for at bruge Koralguiden. Skift eventuelt de øvrige korts cacheparameter til `?v=1.3.0`. Brug ikke det samlede modul samtidig med separate ressourcer. Ingen nulstilling eller ændring i dine registreringer er nødvendig.
 
 ## Kortene
 
