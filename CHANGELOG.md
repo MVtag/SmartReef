@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 — lifelike reef planner
+- Refresh the Coral Guide tank artwork with shaded live-rock, sand texture, water light rays and a gently swimming fish.
+- Draw each coral species with a distinct colony shape in front and top views.
+- Respect the reduced-motion system preference for ambient animation.
+
+
 ## 1.6.0 — coral placement recommendations
 - Show species-specific suggested bottom/rock ledge placement in the visual Coral Guide planner.
 - Place selected corals at a suggested point and show habitat, care, PAR-range and mapped sensor context.
