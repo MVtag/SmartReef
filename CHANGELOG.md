@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 — coral placement recommendations
+- Show species-specific suggested bottom/rock ledge placement in the visual Coral Guide planner.
+- Place selected corals at a suggested point and show habitat, care, PAR-range and mapped sensor context.
+- Explain that PAR readings apply only where the sensor is located; no tank-wide PAR/flow interpolation.
+
+
 ## 1.5.0 — coral aquascape planner
 - Add a Coral Guide tank-planning view with front and top views, editable dimensions and draggable coral, rock and decoration markers.
 - Save each browser's visual layout locally; no backend data migration or PAR/flow simulation.
