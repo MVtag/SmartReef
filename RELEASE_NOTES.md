@@ -6,6 +6,7 @@ The Coral Guide now displays live context from your mapped SmartReef aquarium se
 
 ## Highlights
 - Read lamp on/off state and dimming percentage, plus mapped return flow and circulation pump signals from a Live Aquarium & Sump card on the same dashboard.
+- Optionally map a PAR sensor in Live Aquarium & Sump; the guide compares its reading with each coral's indicative PAR range when you open its care details.
 - Update the live context as Home Assistant entity states change.
 - Keep the existing coral search, Soft/LPS/SPS filters, care notes and placement zones.
 - No new sensor mapping is needed if those entities are already configured in Live Aquarium & Sump.
