@@ -1,4 +1,4 @@
-/* SmartReef Coral Guide Card v1.4.0 — educational, local catalogue */
+/* SmartReef Coral Guide Card v1.5.0 — local catalogue and aquascape planner */
 (() => {
   const TAG = 'smartreef-coral-guide-card';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -86,8 +86,8 @@
       const remove=root.querySelector('[data-remove]');if(remove)remove.addEventListener('click',()=>this.changePlan(plan=>{plan.items=plan.items.filter(i=>i.id!==this.selectedId);this.selectedId=''}));
       const svg=root.querySelector('.tank-svg');if(!svg)return;
       svg.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-item-id]');if(!el)return;e.preventDefault();this.selectedId=el.dataset.itemId;this.drag=el.dataset.itemId;svg.setPointerCapture(e.pointerId)});
-      svg.addEventListener('pointermove',e=>{if(!this.drag)return;const rect=svg.getBoundingClientRect(),pt=new DOMPoint(e.clientX-rect.left,e.clientY-rect.top).matrixTransform(svg.getScreenCTM().inverse()),item=this.plan.items.find(i=>i.id===this.drag);if(!item)return;item.x=Math.max(2,Math.min(98,pt.x/750*100));if(this.planView==='top')item.z=Math.max(2,Math.min(98,(pt.y-15)/4.7));else item.y=Math.max(2,Math.min(98,(pt.y-15)/5.2));this.savePlan();this.render();const next=this.shadowRoot.querySelector('.tank-svg');if(next)next.dataset.dragging=this.drag});
-      svg.addEventListener('pointerup',()=>{this.drag=null;this.render()});svg.addEventListener('pointercancel',()=>{this.drag=null;this.render()});
+      svg.addEventListener('pointermove',e=>{if(!this.drag)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),item=this.plan.items.find(i=>i.id===this.drag);if(!item)return;item.x=Math.max(2,Math.min(98,pt.x/750*100));if(this.planView==='top')item.z=Math.max(2,Math.min(98,(pt.y-15)/4.7));else item.y=Math.max(2,Math.min(98,(pt.y-15)/5.2));const group=svg.querySelector('[data-item-id=\"'+this.drag+'\"]');if(group){const gx=item.x*7.5,gy=(this.planView==='top'?item.z*4.7:item.y*5.2)+15;group.setAttribute('transform','translate('+gx+' '+gy+')')}});
+      svg.addEventListener('pointerup',()=>{this.drag=null;this.savePlan();this.render()});svg.addEventListener('pointercancel',()=>{this.drag=null;this.savePlan();this.render()});
     }
     getCardSize(){return 7}
   }
